@@ -16,7 +16,11 @@ main{width:100%;max-width:760px;margin:auto;padding:25px 18px;flex:1;display:fle
 #chat{display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
 .message{padding:13px 17px;border-radius:15px;max-width:92%;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
 .user{align-self:flex-start;background:#343b54}.athena{align-self:flex-end;background:#202b3c;border:1px solid #38465d}
-form{display:flex;gap:10px;padding:12px;background:#1b2230;border:1px solid #354057;border-radius:16px;position:sticky;bottom:8px}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:13px;background:#041009;border:1px solid #087c49;border-radius:20px;position:sticky;bottom:8px;box-shadow:0 0 25px #00e88720}
+#messageInput{flex:1 1 100%;width:100%;padding:13px 12px;border:1px solid #12472d;border-radius:13px;background:#07170e}
+#attachmentList,#voiceStatus{flex:1 1 100%;width:100%;margin:0}
+form button{padding:10px 13px;font-size:13px}
+@media(max-width:520px){form{gap:7px;padding:10px}form button{flex:1 1 auto;padding:10px 7px;font-size:12px}#messageInput{font-size:14px}}
 input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:15px}
 button{border:0;border-radius:11px;padding:12px 18px;background:#8274ff;color:white;font-size:15px;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
@@ -66,9 +70,9 @@ footer{color:#628b73}
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
 <button id="voiceButton" class="voiceButton active" type="button" aria-pressed="true">🔊 صدا روشن</button>
 <button id="sendButton" type="submit">ارسال</button>
-</form>
 <div id="attachmentList" aria-live="polite"></div>
 <div id="voiceStatus" class="voiceStatus" aria-live="polite">برای صحبت، دکمهٔ میکروفون را بزن.</div>
+</form>
 </main>
 <footer>ATHENA · دستیار هوشمند شخصی</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
