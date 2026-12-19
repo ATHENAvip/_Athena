@@ -171,18 +171,27 @@ function getPersianVoice(){
  const voices=window.speechSynthesis?.getVoices?.()||[];
  return voices.find(v=>(v.lang||"").toLowerCase().startsWith("fa"))||voices.find(v=>(v.lang||"").toLowerCase().startsWith("ar"))||null;
 }
-function speakText(text){
- if(!voiceEnabled||!("speechSynthesis" in window))return;
- const synth=window.speechSynthesis;
- synth.cancel();
- const utterance=new SpeechSynthesisUtterance(String(text||""));
- utterance.lang="fa-IR";utterance.rate=0.92;utterance.pitch=1;
- const voice=getPersianVoice();if(voice)utterance.voice=voice;
- utterance.onstart=()=>{voiceStatus.textContent="آتنا در حال صحبت است...";};
- utterance.onend=()=>{voiceStatus.textContent="آتنا آمادهٔ شنیدن است؛ برای صحبت دکمهٔ میکروفون را بزن.";};
- utterance.onerror=(event)=>{voiceStatus.textContent="خطای پخش گفتار: "+(event.error||"نامشخص")+". صدای رسانهٔ گوشی را بررسی کن.";};
- synth.resume();
- synth.speak(utterance);
+function addGeneratedAudio(messageNode,data){
+ if(!data?.audioBase64)return false;
+ try{
+  const binary=atob(data.audioBase64);
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const audio=document.createElement("audio");
+  audio.controls=true;
+  audio.preload="auto";
+  audio.setAttribute("aria-label","صدای پاسخ آتنا");
+  audio.style.cssText="display:block;width:100%;max-width:420px;margin-top:12px";
+  audio.src=URL.createObjectURL(new Blob([bytes],{type:data.audioMimeType||"audio/wav"}));
+  messageNode.appendChild(audio);
+  audio.addEventListener("play",()=>{voiceStatus.textContent="صدای آتنا در حال پخش است.";});
+  audio.addEventListener("ended",()=>{voiceStatus.textContent="پخش پاسخ آتنا تمام شد.";});
+  audio.play().catch(()=>{voiceStatus.textContent="صدای آتنا آماده است؛ برای پخش، دکمهٔ ▶️ داخل پیام را لمس کن.";});
+  return true;
+ }catch(error){
+  voiceStatus.textContent="فایل صوتی دریافت شد اما آماده‌سازی آن ناموفق بود.";
+  return false;
+ }
 }
 
 micButton.addEventListener("click",()=>{
@@ -195,15 +204,7 @@ voiceButton.addEventListener("click",()=>{
  voiceButton.textContent=voiceEnabled?"🔊 صدا روشن":"🔇 فعال‌سازی صدا";
  voiceButton.setAttribute("aria-pressed",String(voiceEnabled));
  if(!voiceEnabled){window.speechSynthesis?.cancel();voiceStatus.textContent="پخش خودکار صدای آتنا خاموش شد.";return;}
- if(!("speechSynthesis" in window)){voiceEnabled=false;voiceButton.classList.remove("active");voiceButton.textContent="🔊 فعال‌سازی صدا";voiceButton.setAttribute("aria-pressed","false");voiceStatus.textContent="مرورگر از پخش گفتار پشتیبانی نمی‌کند.";return;}
- const synth=window.speechSynthesis;
- synth.cancel();synth.resume();
- const testVoice=new SpeechSynthesisUtterance("سلام، من آتنا هستم. صدای من فعال شد.");
- testVoice.lang="fa-IR";testVoice.rate=0.92;
- const voice=getPersianVoice();if(voice)testVoice.voice=voice;
- testVoice.onstart=()=>{voiceStatus.textContent="صدای آتنا فعال است.";};
- testVoice.onerror=(event)=>{voiceStatus.textContent="پخش صدا انجام نشد: "+(event.error||"خطای مرورگر")+". صدای رسانهٔ گوشی را بررسی کن.";};
- synth.speak(testVoice);
+ voiceStatus.textContent="صدای آتنا روشن شد. پاسخ بعدی با موتور صوتی سرور تولید می‌شود.";
 });
 
 async function getValidSession(){
@@ -270,15 +271,19 @@ form.addEventListener("submit",async(e)=>{
    if(uploadError)throw new Error("بارگذاری فایل "+file.name+" ناموفق بود: "+uploadError.message);
    attachments.push({path,name:file.name,mimeType:file.type||"application/octet-stream"});
   }
-  const {data,error}=await supabaseClient.functions.invoke("athena-chat",{body:{message:value||"لطفاً فایل پیوست‌شده را بررسی کن.",attachments}});
+  const {data,error}=await supabaseClient.functions.invoke("athena-chat",{body:{message:value||"لطفاً فایل پیوست‌شده را بررسی کن.",attachments,synthesizeSpeech:voiceEnabled}});
   if(error){
    let message=error.message||"ارتباط با آتنا برقرار نشد.";
    try{const detail=await error.context.json();if(detail?.error)message=detail.error;}catch{}
    throw new Error(message);
   }
   if(!data?.reply)throw new Error("پاسخ معتبری از موتور هوش مصنوعی دریافت نشد.");
+  const replyNode=chat.lastElementChild;
   addMessage(data.reply,"athena");
-  speakText(data.reply);
+  const responseNode=chat.lastElementChild;
+  if(voiceEnabled){
+   if(!addGeneratedAudio(responseNode,data))voiceStatus.textContent="پاسخ متنی آماده است، اما تولید صدای سرور انجام نشد: "+(data.speechError||"خطای نامشخص");
+  }
  }catch(error){
   addMessage("مشکلی در ارتباط پیش آمد: "+(error.message||"لطفاً دوباره تلاش کن."),"athena");
  }finally{
