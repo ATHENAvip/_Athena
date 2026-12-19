@@ -20,6 +20,11 @@ form{display:flex;gap:10px;padding:12px;background:#1b2230;border:1px solid #354
 input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:15px}
 button{border:0;border-radius:11px;padding:12px 18px;background:#8274ff;color:white;font-size:15px;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
+.attachButton{padding:10px 12px;background:#303b50;white-space:nowrap}
+#attachmentInput{display:none}
+#attachmentList{display:flex;gap:7px;flex-wrap:wrap;padding:6px 2px}
+.attachmentChip{background:#263449;border:1px solid #46546c;border-radius:10px;padding:7px 10px;font-size:12px;color:#dbe5f4}
+.removeAttachment{padding:2px 7px;margin-right:6px;background:#68404a;font-size:11px}
 .voiceButton{padding:10px 12px;background:#303b50;white-space:nowrap}.voiceButton.active{background:#246b59}.voiceStatus{min-height:20px;color:#aab5c5;font-size:12px;padding:4px 8px}
 footer{text-align:center;padding:15px;color:#75839a;font-size:11px}
 </style>
@@ -31,10 +36,14 @@ footer{text-align:center;padding:15px;color:#75839a;font-size:11px}
 <section id="chat" aria-live="polite"></section>
 <form id="messageForm">
 <input id="messageInput" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
+<button id="attachButton" class="attachButton" type="button" aria-label="افزودن فایل">📎 پیوست</button>
+<input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
+<button id="recordButton" class="voiceButton" type="button" aria-label="ضبط پیام صوتی">⏺️ ضبط</button>
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
 <button id="voiceButton" class="voiceButton active" type="button" aria-pressed="true">🔊 صدا روشن</button>
 <button id="sendButton" type="submit">ارسال</button>
 </form>
+<div id="attachmentList" aria-live="polite"></div>
 <div id="voiceStatus" class="voiceStatus" aria-live="polite">برای صحبت، دکمهٔ میکروفون را بزن.</div>
 </main>
 <footer>ATHENA · دستیار هوشمند شخصی</footer>
@@ -51,6 +60,13 @@ const sendButton=document.getElementById("sendButton");
 const micButton=document.getElementById("micButton");
 const voiceButton=document.getElementById("voiceButton");
 const voiceStatus=document.getElementById("voiceStatus");
+const attachButton=document.getElementById("attachButton");
+const attachmentInput=document.getElementById("attachmentInput");
+const attachmentList=document.getElementById("attachmentList");
+const recordButton=document.getElementById("recordButton");
+let selectedFiles=[];
+let mediaRecorder=null;
+let recordingChunks=[];
 let session=null;
 let voiceEnabled=true;
 let recognition=null;
@@ -66,7 +82,46 @@ if(SpeechRecognition){
  recognition.onend=()=>{micButton.classList.remove("active");if(voiceStatus.textContent==="دارم گوش می‌دهم... صحبت کن.")voiceStatus.textContent="شنیدن صدا پایان یافت.";};
 }else{micButton.disabled=true;micButton.title="مرورگر از تشخیص گفتار پشتیبانی نمی‌کند";voiceStatus.textContent="تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از مرورگر کروم استفاده کن.";}
 let ready=false;
-let ready=false;
+
+function renderAttachments(){
+ attachmentList.replaceChildren();
+ selectedFiles.forEach((file,index)=>{
+  const chip=document.createElement("span");chip.className="attachmentChip";
+  chip.textContent=(file.name||"پیام صوتی")+" ";
+  const remove=document.createElement("button");remove.type="button";remove.className="removeAttachment";remove.textContent="×";
+  remove.addEventListener("click",()=>{selectedFiles.splice(index,1);renderAttachments();});
+  chip.appendChild(remove);attachmentList.appendChild(chip);
+ });
+}
+attachButton.addEventListener("click",()=>attachmentInput.click());
+attachmentInput.addEventListener("change",()=>{
+ const incoming=Array.from(attachmentInput.files||[]);
+ for(const file of incoming){
+  if(file.size>15*1024*1024){voiceStatus.textContent="حجم هر فایل باید حداکثر ۱۵ مگابایت باشد.";continue;}
+  if(selectedFiles.length>=5){voiceStatus.textContent="حداکثر ۵ فایل را هم‌زمان می‌توانی بفرستی.";break;}
+  selectedFiles.push(file);
+ }
+ attachmentInput.value="";renderAttachments();
+});
+recordButton.addEventListener("click",async()=>{
+ if(mediaRecorder?.state==="recording"){mediaRecorder.stop();recordButton.textContent="⏺️ ضبط";return;}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){voiceStatus.textContent="ضبط صدا در این مرورگر پشتیبانی نمی‌شود.";return;}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  recordingChunks=[];
+  mediaRecorder=new MediaRecorder(stream);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size)recordingChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{
+   const blob=new Blob(recordingChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+   const ext=blob.type.includes("mp4")?"m4a":blob.type.includes("ogg")?"ogg":"webm";
+   const file=new File([blob],"پیام-صوتی-"+Date.now()+"."+ext,{type:blob.type});
+   if(file.size<=15*1024*1024&&selectedFiles.length<5){selectedFiles.push(file);renderAttachments();voiceStatus.textContent="پیام صوتی آمادهٔ ارسال است.";}
+   else voiceStatus.textContent="فایل صوتی بیش از حد مجاز است یا تعداد پیوست‌ها کامل شده.";
+   stream.getTracks().forEach(track=>track.stop());
+  };
+  mediaRecorder.start();recordButton.textContent="⏹️ پایان ضبط";voiceStatus.textContent="در حال ضبط پیام صوتی...";
+ }catch(error){voiceStatus.textContent="دسترسی به میکروفون داده نشد یا ضبط صدا ممکن نیست.";}
+});
 
 function addMessage(text,kind){
  const node=document.createElement("div");
@@ -146,15 +201,25 @@ async function initializeAthena(){
 form.addEventListener("submit",async(e)=>{
  e.preventDefault();
  const value=input.value.trim();
- if(!value||sendButton.disabled||!ready)return;
+ if((!value&&!selectedFiles.length)||sendButton.disabled||!ready)return;
  welcome.style.display="none";
- addMessage(value,"user");
+ const filesToSend=[...selectedFiles];
+ addMessage(value||"📎 فایل پیوست شد: "+filesToSend.map(f=>f.name).join("، "),"user");
  input.value="";
+ selectedFiles=[];renderAttachments();
  sendButton.disabled=true;
  sendButton.textContent="در حال پاسخ...";
  try{
   session=await getValidSession();
-  const {data,error}=await supabaseClient.functions.invoke("athena-chat",{body:{message:value}});
+  const attachments=[];
+  for(const file of filesToSend){
+   const safeName=file.name.replace(/[^\\p{L}\\p{N}._-]/gu,"_").slice(0,100)||"attachment";
+   const path=session.user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safeName;
+   const {error:uploadError}=await supabaseClient.storage.from("athena-attachments").upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});
+   if(uploadError)throw new Error("بارگذاری فایل "+file.name+" ناموفق بود: "+uploadError.message);
+   attachments.push({path,name:file.name,mimeType:file.type||"application/octet-stream"});
+  }
+  const {data,error}=await supabaseClient.functions.invoke("athena-chat",{body:{message:value||"لطفاً فایل پیوست‌شده را بررسی کن.",attachments}});
   if(error){
    let message=error.message||"ارتباط با آتنا برقرار نشد.";
    try{const detail=await error.context.json();if(detail?.error)message=detail.error;}catch{}
