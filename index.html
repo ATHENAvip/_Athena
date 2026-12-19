@@ -1,141 +1,88 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10141e">
 <title>ATHENA | آتنا</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,sans-serif;
-background:#10141e;
-color:#fff;
-min-height:100vh;
-display:flex;
-flex-direction:column
-}
-header{
-padding:22px;
-background:#191f2c;
-border-bottom:1px solid #30394b;
-display:flex;
-align-items:center;
-gap:12px
-}
-.logo{
-width:44px;height:44px;
-border-radius:14px;
-background:linear-gradient(135deg,#8274ff,#36c6d9);
-display:grid;place-items:center;
-font-size:25px;font-weight:bold
-}
-h2{margin:0;font-size:21px}
-small{color:#9ba9bd}
-main{
-width:100%;max-width:760px;
-margin:auto;padding:25px 18px;
-flex:1;display:flex;flex-direction:column
-}
-.welcome{
-text-align:center;margin:55px 0 35px
-}
-.welcome h1{font-size:32px;color:#a99cff}
-.welcome p{color:#aab5c5;line-height:2}
-#chat{
-display:flex;flex-direction:column;
-gap:14px;padding-bottom:20px
-}
-.message{
-padding:15px 18px;
-border-radius:15px;
-max-width:90%;
-line-height:2;
-white-space:pre-wrap
-}
-.user{
-align-self:flex-start;
-background:#343b54
-}
-.athena{
-align-self:flex-end;
-background:#202b3c;
-border:1px solid #38465d
-}
-form{
-display:flex;gap:10px;
-padding:12px;
-background:#1b2230;
-border:1px solid #354057;
-border-radius:16px
-}
-input{
-flex:1;min-width:0;
-background:transparent;
-border:0;outline:0;
-color:white;font-size:15px
-}
-button{
-border:0;border-radius:11px;
-padding:12px 18px;
-background:#8274ff;color:white;
-font-size:15px;cursor:pointer
-}
+body{margin:0;font-family:Tahoma,sans-serif;background:#10141e;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+header{padding:18px 22px;background:#191f2c;border-bottom:1px solid #30394b;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8274ff,#36c6d9);display:grid;place-items:center;font-size:25px;font-weight:bold}
+h2{margin:0;font-size:21px}small{color:#9ba9bd}
+main{width:100%;max-width:760px;margin:auto;padding:25px 18px;flex:1;display:flex;flex-direction:column}
+.welcome{text-align:center;margin:45px 0 30px}.welcome h1{font-size:30px;color:#a99cff}.welcome p{color:#aab5c5;line-height:2}
+#chat{display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
+.message{padding:13px 17px;border-radius:15px;max-width:92%;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-start;background:#343b54}.athena{align-self:flex-end;background:#202b3c;border:1px solid #38465d}
+form{display:flex;gap:10px;padding:12px;background:#1b2230;border:1px solid #354057;border-radius:16px;position:sticky;bottom:8px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:15px}
+button{border:0;border-radius:11px;padding:12px 18px;background:#8274ff;color:white;font-size:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
 footer{text-align:center;padding:15px;color:#75839a;font-size:11px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">A</div>
-<div>
-<h2>ATHENA</h2>
-<small>دستیار هوشمند شخصی</small>
-</div>
-</header>
-
+<header><div class="logo">A</div><div><h2>ATHENA</h2><small>دستیار هوشمند شخصی</small></div></header>
 <main>
-<section class="welcome" id="welcome">
-<h1>سلام، من آتنا هستم.</h1>
-<p>به فضای شخصی دستیار هوشمند خودت خوش آمدی.<br>
-این آغاز ساخت یک دستیار متفاوت است.</p>
-</section>
-
-<section id="chat"></section>
-
+<section class="welcome" id="welcome"><h1>سلام، من آتنا هستم.</h1><p>به فضای شخصی دستیار هوشمند خودت خوش آمدی.<br>از اینجا می‌توانیم گفت‌وگو را آغاز کنیم.</p></section>
+<section id="chat" aria-live="polite"></section>
 <form id="messageForm">
-<input id="messageInput" placeholder="پیامت را بنویس..." autocomplete="off">
-<button type="submit">ارسال</button>
+<input id="messageInput" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
+<button id="sendButton" type="submit">ارسال</button>
 </form>
 </main>
-
-<footer>ATHENA · Personal AI Assistant · Version 0.1</footer>
-
+<footer>ATHENA · دستیار هوشمند شخصی</footer>
 <script>
+const SUPABASE_URL = "https://eejtrqhdphcpasfzflmt.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVlanRycWhkcGhjcGFzZnpmbG10Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTg4ODMsImV4cCI6MjExMzA3NDg4M30.jrw5JYOibKFJIcwHUh7vYTCjo2yXRTNUi_-ZBESl0-4";
 const form=document.getElementById("messageForm");
 const input=document.getElementById("messageInput");
 const chat=document.getElementById("chat");
 const welcome=document.getElementById("welcome");
-
-form.addEventListener("submit",function(e){
-e.preventDefault();
-const value=input.value.trim();
-if(!value)return;
-
-welcome.style.display="none";
-
-const user=document.createElement("div");
-user.className="message user";
-user.textContent=value;
-chat.appendChild(user);
-
-const reply=document.createElement("div");
-reply.className="message athena";
-reply.textContent="پیامت دریافت شد. هسته هوش مصنوعی آتنا هنوز به این رابط متصل نشده است.";
-chat.appendChild(reply);
-
-input.value="";
-chat.scrollIntoView({behavior:"smooth",block:"end"});
+const sendButton=document.getElementById("sendButton");
+const history=[];
+function addMessage(text,kind){
+ const node=document.createElement("div");
+ node.className="message "+kind;
+ node.textContent=text;
+ chat.appendChild(node);
+ node.scrollIntoView({behavior:"smooth",block:"end"});
+}
+form.addEventListener("submit",async(e)=>{
+ e.preventDefault();
+ const value=input.value.trim();
+ if(!value||sendButton.disabled)return;
+ welcome.style.display="none";
+ addMessage(value,"user");
+ history.push({role:"user",content:value});
+ input.value="";
+ sendButton.disabled=true;
+ sendButton.textContent="در حال پاسخ...";
+ try{
+  const response=await fetch(SUPABASE_URL+"/functions/v1/athena-chat",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_ANON_KEY,
+    "Authorization":"Bearer "+SUPABASE_ANON_KEY
+   },
+   body:JSON.stringify({messages:history.slice(-16)})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"ارتباط با آتنا برقرار نشد. کد خطا: "+response.status);
+  if(!data.reply)throw new Error("پاسخ معتبری دریافت نشد.");
+  history.push({role:"model",content:data.reply});
+  addMessage(data.reply,"athena");
+ }catch(error){
+  addMessage("مشکلی در ارتباط پیش آمد: "+(error.message||"لطفاً دوباره تلاش کن."),"athena");
+  history.pop();
+ }finally{
+  sendButton.disabled=false;
+  sendButton.textContent="ارسال";
+  input.focus();
+ }
 });
 </script>
 </body>
