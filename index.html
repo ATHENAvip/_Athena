@@ -34,15 +34,19 @@ footer{text-align:center;padding:15px;color:#75839a;font-size:11px}
 </form>
 </main>
 <footer>ATHENA · دستیار هوشمند شخصی</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL = "https://eejtrqhdphcpasfzflmt.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVlanRycWhkcGhjcGFzZnpmbG10Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTg4ODMsImV4cCI6MjExMzA3NDg4M30.jrw5JYOibKFJIcwHUh7vYTCjo2yXRTNUi_-ZBESl0-4";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_w8juL6PP26pUa_3uhAnfpQ_R7g6B5EA";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const form=document.getElementById("messageForm");
 const input=document.getElementById("messageInput");
 const chat=document.getElementById("chat");
 const welcome=document.getElementById("welcome");
 const sendButton=document.getElementById("sendButton");
-const history=[];
+let session=null;
+let ready=false;
+
 function addMessage(text,kind){
  const node=document.createElement("div");
  node.className="message "+kind;
@@ -50,13 +54,45 @@ function addMessage(text,kind){
  chat.appendChild(node);
  node.scrollIntoView({behavior:"smooth",block:"end"});
 }
+
+async function initializeAthena(){
+ sendButton.disabled=true;
+ sendButton.textContent="در حال آماده‌سازی...";
+ try{
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  session=sessionData.session;
+  if(!session){
+   const {data,error}=await supabaseClient.auth.signInAnonymously();
+   if(error)throw error;
+   session=data.session;
+  }
+  if(!session?.access_token)throw new Error("نشست کاربری ساخته نشد.");
+  const {data:stored,error:memoryError}=await supabaseClient
+   .from("athena_memory")
+   .select("role,content")
+   .order("created_at",{ascending:false})
+   .order("id",{ascending:false})
+   .limit(100);
+  if(memoryError)throw memoryError;
+  (stored||[]).reverse().forEach(item=>addMessage(item.content,item.role==="model"?"athena":"user"));
+  if((stored||[]).length)welcome.style.display="none";
+  ready=true;
+ }catch(error){
+  addMessage("راه‌اندازی حافظه نیاز به فعال‌سازی ورود ناشناس در تنظیمات احراز هویت سوپابیس دارد. اگر این گزینه را فعال کرده‌ای و هنوز خطا می‌بینی، متن خطا: "+(error.message||"خطای نامشخص"),"athena");
+ }finally{
+  sendButton.disabled=!ready;
+  sendButton.textContent="ارسال";
+  input.focus();
+ }
+}
+
 form.addEventListener("submit",async(e)=>{
  e.preventDefault();
  const value=input.value.trim();
- if(!value||sendButton.disabled)return;
+ if(!value||sendButton.disabled||!ready||!session)return;
  welcome.style.display="none";
  addMessage(value,"user");
- history.push({role:"user",content:value});
  input.value="";
  sendButton.disabled=true;
  sendButton.textContent="در حال پاسخ...";
@@ -65,25 +101,25 @@ form.addEventListener("submit",async(e)=>{
    method:"POST",
    headers:{
     "Content-Type":"application/json",
-    "apikey":SUPABASE_ANON_KEY,
-    "Authorization":"Bearer "+SUPABASE_ANON_KEY
+    "apikey":SUPABASE_PUBLISHABLE_KEY,
+    "Authorization":"Bearer "+session.access_token
    },
-   body:JSON.stringify({messages:history.slice(-16)})
+   body:JSON.stringify({message:value})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"ارتباط با آتنا برقرار نشد. کد خطا: "+response.status);
   if(!data.reply)throw new Error("پاسخ معتبری دریافت نشد.");
-  history.push({role:"model",content:data.reply});
   addMessage(data.reply,"athena");
  }catch(error){
   addMessage("مشکلی در ارتباط پیش آمد: "+(error.message||"لطفاً دوباره تلاش کن."),"athena");
-  history.pop();
  }finally{
   sendButton.disabled=false;
   sendButton.textContent="ارسال";
   input.focus();
  }
 });
+
+initializeAthena();
 </script>
 </body>
 </html>
