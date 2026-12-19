@@ -20,6 +20,7 @@ form{display:flex;gap:10px;padding:12px;background:#1b2230;border:1px solid #354
 input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:15px}
 button{border:0;border-radius:11px;padding:12px 18px;background:#8274ff;color:white;font-size:15px;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
+.voiceButton{padding:10px 12px;background:#303b50;white-space:nowrap}.voiceButton.active{background:#246b59}.voiceStatus{min-height:20px;color:#aab5c5;font-size:12px;padding:4px 8px}
 footer{text-align:center;padding:15px;color:#75839a;font-size:11px}
 </style>
 </head>
@@ -30,7 +31,7 @@ footer{text-align:center;padding:15px;color:#75839a;font-size:11px}
 <section id="chat" aria-live="polite"></section>
 <form id="messageForm">
 <input id="messageInput" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
-<button id="sendButton" type="submit">ارسال</button>
+<button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>\n<button id="voiceButton" class="voiceButton active" type="button" aria-pressed="true">🔊 صدا روشن</button>\n<button id="sendButton" type="submit">ارسال</button>
 </form>
 </main>
 <footer>ATHENA · دستیار هوشمند شخصی</footer>
@@ -55,7 +56,7 @@ function addMessage(text,kind){
  node.scrollIntoView({behavior:"smooth",block:"end"});
 }
 
-async function getValidSession(){
+function speakText(text){\n if(!voiceEnabled||!("speechSynthesis" in window))return;\n window.speechSynthesis.cancel();\n const utterance=new SpeechSynthesisUtterance(text);\n utterance.lang="fa-IR";utterance.rate=0.95;utterance.pitch=1;\n utterance.onstart=()=>{voiceStatus.textContent="آتنا در حال صحبت است...";};\n utterance.onend=()=>{voiceStatus.textContent="برای صحبت، دکمهٔ میکروفون را بزن.";};\n utterance.onerror=()=>{voiceStatus.textContent="پخش صدا در این مرورگر با مشکل روبه‌رو شد.";};\n window.speechSynthesis.speak(utterance);\n}\n\nmicButton.addEventListener("click",()=>{\n if(!recognition)return;\n try{window.speechSynthesis?.cancel();recognition.start();}catch(error){voiceStatus.textContent="میکروفون در حال استفاده است؛ کمی صبر کن و دوباره بزن.";}\n});\nvoiceButton.addEventListener("click",()=>{\n voiceEnabled=!voiceEnabled;\n voiceButton.classList.toggle("active",voiceEnabled);\n voiceButton.textContent=voiceEnabled?"🔊 صدا روشن":"🔇 صدا خاموش";\n voiceButton.setAttribute("aria-pressed",String(voiceEnabled));\n if(!voiceEnabled)window.speechSynthesis?.cancel();\n voiceStatus.textContent=voiceEnabled?"پاسخ‌های آتنا با صدا پخش می‌شوند.":"پخش خودکار صدای آتنا خاموش شد.";\n});\n\nasync function getValidSession(){
  let {data,error}=await supabaseClient.auth.getSession();
  if(error)throw error;
  let current=data.session;
@@ -116,7 +117,7 @@ form.addEventListener("submit",async(e)=>{
    throw new Error(message);
   }
   if(!data?.reply)throw new Error("پاسخ معتبری از موتور هوش مصنوعی دریافت نشد.");
-  addMessage(data.reply,"athena");
+  addMessage(data.reply,"athena");\n  speakText(data.reply);
  }catch(error){
   addMessage("مشکلی در ارتباط پیش آمد: "+(error.message||"لطفاً دوباره تلاش کن."),"athena");
  }finally{
