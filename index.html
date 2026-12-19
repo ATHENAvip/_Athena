@@ -85,7 +85,6 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 <button id="musicButton" class="attachButton" type="button" aria-label="انتخاب آهنگ">🎵 آهنگ</button>
 <input id="musicInput" type="file" accept="audio/*" multiple hidden>
 <input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
-<button id="recordButton" class="voiceButton" type="button" aria-label="ضبط پیام صوتی">⏺️ ضبط</button>
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
 <button id="voiceButton" class="voiceButton" type="button" aria-pressed="false">🔊 فعال‌سازی صدا</button>
 <button id="sendButton" class="send-button" type="submit">ارسال</button>
@@ -115,10 +114,7 @@ const galleryInput=document.getElementById("galleryInput");
 const musicButton=document.getElementById("musicButton");
 const musicInput=document.getElementById("musicInput");
 const attachmentList=document.getElementById("attachmentList");
-const recordButton=document.getElementById("recordButton");
 let selectedFiles=[];
-let mediaRecorder=null;
-let recordingChunks=[];
 let session=null;
 let voiceEnabled=false;
 let recognition=null;
@@ -163,26 +159,6 @@ attachmentInput.addEventListener("change",()=>{
  addSelectedFiles(attachmentInput.files);
  attachmentInput.value="";
 });
-recordButton.addEventListener("click",async()=>{
- if(mediaRecorder?.state==="recording"){mediaRecorder.stop();recordButton.textContent="⏺️ ضبط";return;}
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){voiceStatus.textContent="ضبط صدا در این مرورگر پشتیبانی نمی‌شود.";return;}
- try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  recordingChunks=[];
-  mediaRecorder=new MediaRecorder(stream);
-  mediaRecorder.ondataavailable=e=>{if(e.data.size)recordingChunks.push(e.data);};
-  mediaRecorder.onstop=()=>{
-   const blob=new Blob(recordingChunks,{type:mediaRecorder.mimeType||"audio/webm"});
-   const ext=blob.type.includes("mp4")?"m4a":blob.type.includes("ogg")?"ogg":"webm";
-   const file=new File([blob],"پیام-صوتی-"+Date.now()+"."+ext,{type:blob.type});
-   if(file.size<=15*1024*1024&&selectedFiles.length<5){selectedFiles.push(file);renderAttachments();voiceStatus.textContent="پیام صوتی آمادهٔ ارسال است.";}
-   else voiceStatus.textContent="فایل صوتی بیش از حد مجاز است یا تعداد پیوست‌ها کامل شده.";
-   stream.getTracks().forEach(track=>track.stop());
-  };
-  mediaRecorder.start();recordButton.textContent="⏹️ پایان ضبط";voiceStatus.textContent="در حال ضبط پیام صوتی...";
- }catch(error){voiceStatus.textContent="دسترسی به میکروفون داده نشد یا ضبط صدا ممکن نیست.";}
-});
-
 function addMessage(text,kind){
  const node=document.createElement("div");
  node.className="message "+kind;
