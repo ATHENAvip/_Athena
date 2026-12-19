@@ -87,7 +87,7 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 <input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
 <button id="recordButton" class="voiceButton" type="button" aria-label="ضبط پیام صوتی">⏺️ ضبط</button>
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
-<button id="voiceButton" class="voiceButton active" type="button" aria-pressed="true">🔊 صدا روشن</button>
+<button id="voiceButton" class="voiceButton" type="button" aria-pressed="false">🔊 فعال‌سازی صدا</button>
 <button id="sendButton" class="send-button" type="submit">ارسال</button>
 </div>
 <div id="attachmentList" aria-live="polite"></div>
@@ -120,7 +120,7 @@ let selectedFiles=[];
 let mediaRecorder=null;
 let recordingChunks=[];
 let session=null;
-let voiceEnabled=true;
+let voiceEnabled=false;
 let recognition=null;
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SpeechRecognition){
@@ -209,10 +209,16 @@ micButton.addEventListener("click",()=>{
 voiceButton.addEventListener("click",()=>{
  voiceEnabled=!voiceEnabled;
  voiceButton.classList.toggle("active",voiceEnabled);
- voiceButton.textContent=voiceEnabled?"🔊 صدا روشن":"🔇 صدا خاموش";
+ voiceButton.textContent=voiceEnabled?"🔊 صدا روشن":"🔇 فعال‌سازی صدا";
  voiceButton.setAttribute("aria-pressed",String(voiceEnabled));
- if(!voiceEnabled)window.speechSynthesis?.cancel();
- voiceStatus.textContent=voiceEnabled?"پاسخ‌های آتنا با صدا پخش می‌شوند.":"پخش خودکار صدای آتنا خاموش شد.";
+ if(!voiceEnabled){window.speechSynthesis?.cancel();voiceStatus.textContent="پخش خودکار صدای آتنا خاموش شد.";return;}
+ if(!("speechSynthesis" in window)){voiceEnabled=false;voiceButton.classList.remove("active");voiceButton.textContent="🔊 فعال‌سازی صدا";voiceButton.setAttribute("aria-pressed","false");voiceStatus.textContent="مرورگر از پخش گفتار پشتیبانی نمی‌کند.";return;}
+ window.speechSynthesis.cancel();
+ const testVoice=new SpeechSynthesisUtterance("سلام، من آتنا هستم. صدای من فعال شد.");
+ testVoice.lang="fa-IR";testVoice.rate=0.95;
+ testVoice.onstart=()=>{voiceStatus.textContent="صدای آتنا فعال است.";};
+ testVoice.onerror=()=>{voiceStatus.textContent="پخش صدا انجام نشد؛ تنظیمات صدای گوشی و مرورگر را بررسی کن.";};
+ window.speechSynthesis.speak(testVoice);
 });
 
 async function getValidSession(){
