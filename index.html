@@ -55,6 +55,20 @@ button:disabled{opacity:.55}
 footer{color:#628b73}
 ::selection{background:#00b968;color:#001b0d}
 
+
+/* Unified ATHENA message composer */
+form.composer{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;padding:12px;background:linear-gradient(145deg,#07180e,#030906);border:1.5px solid #087c49;border-radius:20px;box-shadow:0 0 26px #00e88724;position:sticky;bottom:8px}
+form.composer .composer-input{display:block;flex:none;width:100%;min-height:48px;padding:12px 14px;background:#020905;border:1px solid #164a30;border-radius:13px;color:#effff5;font-size:15px}
+.composer-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding:8px;background:#06130b;border:1px solid #12472d;border-radius:14px}
+.composer-toolbar button{flex:1 1 auto;min-width:0;min-height:42px;padding:9px 11px;border-radius:10px;font-size:13px;white-space:nowrap}
+.composer-toolbar .send-button{background:linear-gradient(135deg,#00ef89,#00a95f);color:#03150b;font-weight:800}
+.composer-toolbar .attachButton,.composer-toolbar .voiceButton{background:#10271a;border:1px solid #1a6941;color:#c9ffe0;box-shadow:none}
+.composer-toolbar .voiceButton.active{background:#075b38;border-color:#00e887;color:#fff}
+form.composer #attachmentInput{display:none}
+form.composer #attachmentList{display:flex;gap:7px;flex-wrap:wrap;width:100%;padding:0 2px}
+form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;color:#8ebba0;font-size:12px}
+@media(max-width:520px){form.composer{padding:9px;gap:8px} .composer-toolbar{gap:6px;padding:7px} .composer-toolbar button{flex:1 1 calc(33.333% - 6px);font-size:12px;padding:8px 5px;min-height:40px}}
+
 </style>
 </head>
 <body>
@@ -62,14 +76,16 @@ footer{color:#628b73}
 <main>
 <section class="welcome" id="welcome"><h1>سلام، من آتنا هستم.</h1><p>به فضای شخصی دستیار هوشمند خودت خوش آمدی.<br>از اینجا می‌توانیم گفت‌وگو را آغاز کنیم.</p></section>
 <section id="chat" aria-live="polite"></section>
-<form id="messageForm">
-<input id="messageInput" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
+<form id="messageForm" class="composer">
+<input id="messageInput" class="composer-input" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
+<div class="composer-toolbar" aria-label="ابزارهای ارسال">
 <button id="attachButton" class="attachButton" type="button" aria-label="افزودن فایل">📎 پیوست</button>
 <input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
 <button id="recordButton" class="voiceButton" type="button" aria-label="ضبط پیام صوتی">⏺️ ضبط</button>
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
 <button id="voiceButton" class="voiceButton active" type="button" aria-pressed="true">🔊 صدا روشن</button>
-<button id="sendButton" type="submit">ارسال</button>
+<button id="sendButton" class="send-button" type="submit">ارسال</button>
+</div>
 <div id="attachmentList" aria-live="polite"></div>
 <div id="voiceStatus" class="voiceStatus" aria-live="polite">برای صحبت، دکمهٔ میکروفون را بزن.</div>
 </form>
