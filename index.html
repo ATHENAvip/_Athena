@@ -55,22 +55,33 @@ function addMessage(text,kind){
  node.scrollIntoView({behavior:"smooth",block:"end"});
 }
 
+async function getValidSession(){
+ let {data,error}=await supabaseClient.auth.getSession();
+ if(error)throw error;
+ let current=data.session;
+ if(current?.access_token){
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser(current.access_token);
+  if(!userError&&userData?.user)return current;
+  await supabaseClient.auth.signOut({scope:"local"});
+ }
+ const {data:signInData,error:signInError}=await supabaseClient.auth.signInAnonymously();
+ if(signInError)throw signInError;
+ current=signInData.session;
+ if(!current?.access_token)throw new Error("نشست کاربری ناشناس ساخته نشد.");
+ const {data:userData,error:userError}=await supabaseClient.auth.getUser(current.access_token);
+ if(userError||!userData?.user)throw new Error("اعتبار نشست کاربری تأیید نشد؛ صفحه را تازه‌سازی کن.");
+ return current;
+}
+
 async function initializeAthena(){
  sendButton.disabled=true;
  sendButton.textContent="در حال آماده‌سازی...";
  try{
-  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
-  if(sessionError)throw sessionError;
-  session=sessionData.session;
-  if(!session){
-   const {data,error}=await supabaseClient.auth.signInAnonymously();
-   if(error)throw error;
-   session=data.session;
-  }
-  if(!session?.access_token)throw new Error("نشست کاربری ساخته نشد.");
+  session=await getValidSession();
   const {data:stored,error:memoryError}=await supabaseClient
    .from("athena_memory")
    .select("role,content")
+   .eq("user_id",session.user.id)
    .order("created_at",{ascending:false})
    .order("id",{ascending:false})
    .limit(100);
@@ -79,7 +90,7 @@ async function initializeAthena(){
   if((stored||[]).length)welcome.style.display="none";
   ready=true;
  }catch(error){
-  addMessage("راه‌اندازی حافظه نیاز به فعال‌سازی ورود ناشناس در تنظیمات احراز هویت سوپابیس دارد. اگر این گزینه را فعال کرده‌ای و هنوز خطا می‌بینی، متن خطا: "+(error.message||"خطای نامشخص"),"athena");
+  addMessage("راه‌اندازی آتنا انجام نشد. متن خطا: "+(error.message||"خطای نامشخص"),"athena");
  }finally{
   sendButton.disabled=!ready;
   sendButton.textContent="ارسال";
@@ -90,25 +101,21 @@ async function initializeAthena(){
 form.addEventListener("submit",async(e)=>{
  e.preventDefault();
  const value=input.value.trim();
- if(!value||sendButton.disabled||!ready||!session)return;
+ if(!value||sendButton.disabled||!ready)return;
  welcome.style.display="none";
  addMessage(value,"user");
  input.value="";
  sendButton.disabled=true;
  sendButton.textContent="در حال پاسخ...";
  try{
-  const response=await fetch(SUPABASE_URL+"/functions/v1/athena-chat",{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_PUBLISHABLE_KEY,
-    "Authorization":"Bearer "+session.access_token
-   },
-   body:JSON.stringify({message:value})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"ارتباط با آتنا برقرار نشد. کد خطا: "+response.status);
-  if(!data.reply)throw new Error("پاسخ معتبری دریافت نشد.");
+  session=await getValidSession();
+  const {data,error}=await supabaseClient.functions.invoke("athena-chat",{body:{message:value}});
+  if(error){
+   let message=error.message||"ارتباط با آتنا برقرار نشد.";
+   try{const detail=await error.context.json();if(detail?.error)message=detail.error;}catch{}
+   throw new Error(message);
+  }
+  if(!data?.reply)throw new Error("پاسخ معتبری از موتور هوش مصنوعی دریافت نشد.");
   addMessage(data.reply,"athena");
  }catch(error){
   addMessage("مشکلی در ارتباط پیش آمد: "+(error.message||"لطفاً دوباره تلاش کن."),"athena");
