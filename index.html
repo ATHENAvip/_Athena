@@ -80,6 +80,10 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 <input id="messageInput" class="composer-input" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
 <div class="composer-toolbar" aria-label="ابزارهای ارسال">
 <button id="attachButton" class="attachButton" type="button" aria-label="افزودن فایل">📎 پیوست</button>
+<button id="galleryButton" class="attachButton" type="button" aria-label="انتخاب عکس از گالری">🖼️ گالری</button>
+<input id="galleryInput" type="file" accept="image/*" multiple hidden>
+<button id="musicButton" class="attachButton" type="button" aria-label="انتخاب آهنگ">🎵 آهنگ</button>
+<input id="musicInput" type="file" accept="audio/*" multiple hidden>
 <input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
 <button id="recordButton" class="voiceButton" type="button" aria-label="ضبط پیام صوتی">⏺️ ضبط</button>
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
@@ -106,6 +110,10 @@ const voiceButton=document.getElementById("voiceButton");
 const voiceStatus=document.getElementById("voiceStatus");
 const attachButton=document.getElementById("attachButton");
 const attachmentInput=document.getElementById("attachmentInput");
+const galleryButton=document.getElementById("galleryButton");
+const galleryInput=document.getElementById("galleryInput");
+const musicButton=document.getElementById("musicButton");
+const musicInput=document.getElementById("musicInput");
 const attachmentList=document.getElementById("attachmentList");
 const recordButton=document.getElementById("recordButton");
 let selectedFiles=[];
@@ -138,14 +146,22 @@ function renderAttachments(){
  });
 }
 attachButton.addEventListener("click",()=>attachmentInput.click());
-attachmentInput.addEventListener("change",()=>{
- const incoming=Array.from(attachmentInput.files||[]);
+galleryButton.addEventListener("click",()=>galleryInput.click());
+musicButton.addEventListener("click",()=>musicInput.click());
+function addSelectedFiles(fileList){
+ const incoming=Array.from(fileList||[]);
  for(const file of incoming){
   if(file.size>15*1024*1024){voiceStatus.textContent="حجم هر فایل باید حداکثر ۱۵ مگابایت باشد.";continue;}
   if(selectedFiles.length>=5){voiceStatus.textContent="حداکثر ۵ فایل را هم‌زمان می‌توانی بفرستی.";break;}
   selectedFiles.push(file);
  }
- attachmentInput.value="";renderAttachments();
+ renderAttachments();
+}
+galleryInput.addEventListener("change",()=>{addSelectedFiles(galleryInput.files);galleryInput.value="";});
+musicInput.addEventListener("change",()=>{addSelectedFiles(musicInput.files);musicInput.value="";});
+attachmentInput.addEventListener("change",()=>{
+ addSelectedFiles(attachmentInput.files);
+ attachmentInput.value="";
 });
 recordButton.addEventListener("click",async()=>{
  if(mediaRecorder?.state==="recording"){mediaRecorder.stop();recordButton.textContent="⏺️ ضبط";return;}
