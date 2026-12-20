@@ -331,3 +331,14 @@ form.composer{padding:10px 14px 8px;border-radius:38px;box-shadow:0 14px 42px rg
 @media(min-width:601px){
  .profile-mark{width:clamp(60px,5.2vw,82px);height:clamp(60px,5.2vw,82px)}
 }
+
+
+/* RTL header order: status stays on the right, portrait stays on the left */
+.topbar{direction:rtl;flex-direction:row;justify-content:flex-start}
+.topbar-status{order:0}
+.profile-mark{order:1;margin-inline-start:auto}
+@media(max-width:600px){
+ .topbar{direction:rtl;flex-direction:row;justify-content:center}
+ .profile-mark{order:1;margin:0}
+ .topbar-status{order:0}
+}
