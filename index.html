@@ -13,68 +13,80 @@
 <link rel="apple-touch-icon" href="./icons/athena-192.svg">
 <title>ATHENA | آتنا</title>
 <style>/* Visual styles are maintained in athena-theme.css. */</style>
-<link rel="stylesheet" href="./athena-theme.css?v=4">
+<link rel="stylesheet" href="./athena-theme.css?v=5">
 </head>
 <body>
-<header><div class="logo">A</div><div><h2>ATHENA</h2><small>دستیار هوشمند شخصی</small></div></header>
-<main>
-<section class="welcome" id="welcome"><h1>سلام، من آتنا هستم.</h1><p>به فضای شخصی دستیار هوشمند خودت خوش آمدی.<br>از اینجا می‌توانیم گفت‌وگو را آغاز کنیم.</p></section>
-<section class="account-card" id="accountCard" aria-live="polite">
-<h3>🔐 حفظ و بازیابی حساب آتنا</h3>
-<p>با پیوند ایمیل به همین حساب، شناسه و حافظه فعلی حفظ می‌شود. از این بخش ثبت‌نام تازه انجام نمی‌شود.</p>
-<div class="account-status" id="accountStatus">در حال بررسی وضعیت حساب...</div>
-<div id="accountEmailStep">
-<div class="account-fields">
-<input id="accountEmail" type="email" inputmode="email" autocomplete="email" placeholder="نشانی ایمیل">
+<div class="app-shell">
+  <aside class="sidebar" aria-label="ناوبری آتنا">
+    <div class="brand-block">
+      <div class="brand-emblem" aria-hidden="true"><span class="crown">♛</span><span class="brand-a">A</span><span class="laurel">❧</span></div>
+      <div class="brand-name">ATHENA VIP</div>
+      <div class="brand-subtitle">Your Personal AI Assistant</div>
+    </div>
+    <nav class="side-nav" aria-label="بخش‌های آتنا">
+      <a class="nav-item active" href="#chat"><span class="nav-icon">⌂</span><span>خانه</span></a>
+      <a class="nav-item" href="#chat"><span class="nav-icon">◈</span><span>حافظه من</span></a>
+      <a class="nav-item" href="#accountCard"><span class="nav-icon">⚙</span><span>تنظیمات و حساب</span></a>
+      <a class="nav-item" href="#qualityConsentCard"><span class="nav-icon">ⓘ</span><span>درباره آتنا</span></a>
+      <a class="nav-item" href="#qualityConsentCard"><span class="nav-icon">؟</span><span>راهنما و حریم خصوصی</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="version-card"><span>نسخه ۶.۰</span><small><i></i> آنلاین</small></div>
+      <div class="provider-card"><span class="google-mark">G</span><span>Powered by Gemini</span></div>
+    </div>
+    <details class="side-drawer">
+      <summary>حساب و امنیت <span>⌄</span></summary>
+      <section class="account-card" id="accountCard" aria-live="polite">
+        <h3>🔐 حفظ و بازیابی حساب آتنا</h3>
+        <p>با پیوند ایمیل به همین حساب، شناسه و حافظه فعلی حفظ می‌شود. از این بخش ثبت‌نام تازه انجام نمی‌شود.</p>
+        <div class="account-status" id="accountStatus">در حال بررسی وضعیت حساب...</div>
+        <div id="accountEmailStep"><div class="account-fields"><input id="accountEmail" type="email" inputmode="email" autocomplete="email" placeholder="نشانی ایمیل"></div><button id="linkEmailButton" class="account-action" type="button">پیوند ایمیل به همین حساب</button><p class="account-note">پس از دریافت پیام تأیید، پیوند را باز کن و دوباره همین صفحه را بیاور. تا آن زمان از خروج از حساب یا پاک‌کردن داده‌های مرورگر خودداری کن.</p></div>
+        <div id="accountPasswordStep" class="account-hidden"><div class="account-fields"><input id="accountPassword" type="password" autocomplete="new-password" placeholder="رمز عبور جدید (حداقل ۱۰ نویسه)"><input id="accountPasswordConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور"></div><button id="setPasswordButton" class="account-action" type="button">ثبت رمز عبور برای حساب</button><p class="account-note">رمز عبور فقط به سوپابیس ارسال می‌شود و در حافظه گفتگو یا پایگاه داده آتنا ذخیره نخواهد شد.</p></div>
+      </section>
+    </details>
+    <details class="side-drawer privacy-drawer">
+      <summary>حریم خصوصی و کنترل کیفیت <span>⌄</span></summary>
+      <section class="quality-card" id="qualityConsentCard" aria-live="polite">
+        <h3>🔎 شفافیت و کنترل کیفیت مکالمات</h3>
+        <p>برای کنترل کیفیت، ممکن است متن مکالمات این حساب توسط مدیر مجاز ATHENA به‌صورت انسانی بررسی شود. این قابلیت بازبینی انسانی هنوز فعال نشده است؛ تا پیش از راه‌اندازی پنل امن، بررسی انسانی از طریق این قابلیت انجام نمی‌شود. در صورت فعال‌سازی، هدف فقط ارزیابی و بهبود کیفیت خواهد بود. پس گرفتن رضایت، بررسی‌های آینده را متوقف می‌کند و بررسی‌های انجام‌شده در گذشته را به‌طور خودکار بازنمی‌گرداند. لطفاً رمزها، کلیدهای دسترسی و اطلاعات بسیار حساس را در گفتگو ارسال نکن.</p>
+        <div class="quality-status" id="qualityConsentStatus">در حال بررسی انتخاب حریم خصوصی...</div>
+        <div class="quality-actions" id="qualityConsentActions"><button id="grantQualityConsent" type="button">موافقم؛ بررسی انسانی برای کنترل کیفیت مجاز است</button><button id="denyQualityConsent" class="quality-deny" type="button">موافق نیستم؛ بدون بررسی انسانی ادامه می‌دهم</button></div>
+        <button id="withdrawQualityConsent" class="quality-withdraw account-hidden" type="button">پس گرفتن رضایت قبلی</button>
+        <p class="account-note">انتخاب «موافق نیستم» مانع استفاده از آتنا نمی‌شود. می‌توانی بعداً تصمیمت را تغییر بدهی یا رضایتت را پس بگیری.</p>
+      </section>
+    </details>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-status"><span class="online-dot"></span><strong>ATHENA VIP</strong><span class="topbar-divider"></span><span class="topbar-message">همیشه کنار تو هستم... <b>♥</b></span></div>
+      <div class="profile-mark" aria-label="حساب کاربری"><span></span></div>
+    </header>
+    <main class="chat-stage">
+      <div class="hero-visual" aria-hidden="true"><img src="./athena-avatar.jpg" alt=""></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <section class="welcome" id="welcome"><h1>سلام، من آتنا هستم.</h1><p>به فضای شخصی دستیار هوشمند خودت خوش آمدی.<br>از اینجا می‌توانیم گفت‌وگو را آغاز کنیم.</p></section>
+      <section id="chat" aria-live="polite"></section>
+      <form id="messageForm" class="composer">
+        <div class="composer-main"><input id="messageInput" class="composer-input" placeholder="پیام خود را اینجا بنویسید..." autocomplete="off" aria-label="پیام"><button id="sendButton" class="send-button" type="submit" aria-label="ارسال پیام">➤</button><button id="attachButton" class="quick-attach" type="button" aria-label="افزودن فایل">♧</button></div>
+        <details class="tools-menu">
+          <summary aria-label="نمایش ابزارهای بیشتر"><span class="tools-dots">•••</span><span>ابزارها</span></summary>
+          <div class="composer-toolbar" aria-label="ابزارهای ارسال">
+            <button id="galleryButton" class="attachButton" type="button" aria-label="انتخاب عکس از گالری">▧ گالری</button>
+            <input id="galleryInput" type="file" accept="image/*" multiple hidden>
+            <button id="musicButton" class="attachButton" type="button" aria-label="انتخاب آهنگ">♫ آهنگ</button>
+            <input id="musicInput" type="file" accept="audio/*" multiple hidden>
+            <input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
+            <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙</button>
+            <button id="voiceButton" class="voiceButton" type="button" aria-pressed="false">🔊 فعال‌سازی صدا</button>
+            <button id="evolutionButton" class="attachButton" type="button" title="اجرای خودارزیابی آتنا">🧬 خودارزیابی</button>
+          </div>
+        </details>
+        <div id="attachmentList" aria-live="polite"></div>
+        <div id="voiceStatus" class="voiceStatus" aria-live="polite">برای صحبت، دکمهٔ میکروفون را بزن.</div>
+      </form>
+    </main>
+  </div>
 </div>
-<button id="linkEmailButton" class="account-action" type="button">پیوند ایمیل به همین حساب</button>
-<p class="account-note">پس از دریافت پیام تأیید، پیوند را باز کن و دوباره همین صفحه را بیاور. تا آن زمان از خروج از حساب یا پاک‌کردن داده‌های مرورگر خودداری کن.</p>
-</div>
-<div id="accountPasswordStep" class="account-hidden">
-<div class="account-fields">
-<input id="accountPassword" type="password" autocomplete="new-password" placeholder="رمز عبور جدید (حداقل ۱۰ نویسه)">
-<input id="accountPasswordConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور">
-</div>
-<button id="setPasswordButton" class="account-action" type="button">ثبت رمز عبور برای حساب</button>
-<p class="account-note">رمز عبور فقط به سوپابیس ارسال می‌شود و در حافظه گفتگو یا پایگاه داده آتنا ذخیره نخواهد شد.</p>
-</div>
-</section>
-<section class="quality-card" id="qualityConsentCard" aria-live="polite">
-<h3>🔎 شفافیت و کنترل کیفیت مکالمات</h3>
-<p>برای کنترل کیفیت، ممکن است متن مکالمات این حساب توسط مدیر مجاز ATHENA به‌صورت انسانی بررسی شود. این قابلیت بازبینی انسانی هنوز فعال نشده است؛ تا پیش از راه‌اندازی پنل امن، بررسی انسانی از طریق این قابلیت انجام نمی‌شود. در صورت فعال‌سازی، هدف فقط ارزیابی و بهبود کیفیت خواهد بود. پس گرفتن رضایت، بررسی‌های آینده را متوقف می‌کند و بررسی‌های انجام‌شده در گذشته را به‌طور خودکار بازنمی‌گرداند. لطفاً رمزها، کلیدهای دسترسی و اطلاعات بسیار حساس را در گفتگو ارسال نکن.</p>
-<div class="quality-status" id="qualityConsentStatus">در حال بررسی انتخاب حریم خصوصی...</div>
-<div class="quality-actions" id="qualityConsentActions">
-<button id="grantQualityConsent" type="button">موافقم؛ بررسی انسانی برای کنترل کیفیت مجاز است</button>
-<button id="denyQualityConsent" class="quality-deny" type="button">موافق نیستم؛ بدون بررسی انسانی ادامه می‌دهم</button>
-</div>
-<button id="withdrawQualityConsent" class="quality-withdraw account-hidden" type="button">پس گرفتن رضایت قبلی</button>
-<p class="account-note">انتخاب «موافق نیستم» مانع استفاده از آتنا نمی‌شود. می‌توانی بعداً تصمیمت را تغییر بدهی یا رضایتت را پس بگیری.</p>
-</section>
-<section id="chat" aria-live="polite"></section>
-<form id="messageForm" class="composer">
-<div class="composer-main">
-<input id="messageInput" class="composer-input" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
-<button id="sendButton" class="send-button" type="submit" aria-label="ارسال پیام">➤</button>
-</div>
-<details class="tools-menu">
-<summary aria-label="نمایش ابزارهای بیشتر"><span class="tools-dots">•••</span><span>ابزارها</span></summary>
-<div class="composer-toolbar" aria-label="ابزارهای ارسال">
-<button id="attachButton" class="attachButton" type="button" aria-label="افزودن فایل">📎 پیوست</button>
-<button id="galleryButton" class="attachButton" type="button" aria-label="انتخاب عکس از گالری">🖼️ گالری</button>
-<input id="galleryInput" type="file" accept="image/*" multiple hidden>
-<button id="musicButton" class="attachButton" type="button" aria-label="انتخاب آهنگ">🎵 آهنگ</button>
-<input id="musicInput" type="file" accept="audio/*" multiple hidden>
-<input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
-<button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
-<button id="voiceButton" class="voiceButton" type="button" aria-pressed="false">🔊 فعال‌سازی صدا</button>
-<button id="evolutionButton" class="attachButton" type="button" title="اجرای خودارزیابی آتنا">🧬 خودارزیابی</button>
-</div>
-</details>
-<div id="attachmentList" aria-live="polite"></div>
-<div id="voiceStatus" class="voiceStatus" aria-live="polite">برای صحبت، دکمهٔ میکروفون را بزن.</div>
-</form>
-</main>
-<footer>ATHENA · دستیار هوشمند شخصی</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL = "https://eejtrqhdphcpasfzflmt.supabase.co";
