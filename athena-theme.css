@@ -1,155 +1,143 @@
-/* ATHENA Identity System — v1 */
+/* ATHENA — Unified visual system */
 :root{
  color-scheme:dark;
- --void:#05080d;--surface:#0b111b;--surface-2:#101a28;--line:rgba(91,190,211,.19);
- --cyan:#63e5e1;--blue:#5c91ff;--gold:#c8a96b;--ink:#edf5fa;--muted:#91a5b8;
- --glow:rgba(75,220,218,.16);
+ --void:#05080e;--surface:#0b1420;--surface-raised:#101d2b;--surface-soft:#142536;
+ --line:rgba(125,190,204,.20);--line-strong:rgba(131,232,225,.38);
+ --cyan:#83e8df;--cyan-bright:#a9fff1;--blue:#85a9ff;--gold:#d8bd83;
+ --ink:#eff8fb;--muted:#9aafbd;--muted-2:#71899a;
+ --shadow:0 18px 55px rgba(0,0,0,.34);
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--void);scroll-behavior:smooth}
 body{
- min-height:100vh;margin:0;color:var(--ink);
- font-family:Tahoma,"Segoe UI",sans-serif;
+ min-height:100vh;margin:0;display:flex;flex-direction:column;
+ color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;
  background:
-  radial-gradient(ellipse at 50% -18%,rgba(28,85,110,.38),transparent 48%),
-  radial-gradient(ellipse at 100% 60%,rgba(34,65,112,.13),transparent 38%),
-  linear-gradient(155deg,#080e17 0%,#05080d 55%,#080d15 100%);
+  radial-gradient(ellipse at 50% -18%,rgba(38,113,132,.30),transparent 48%),
+  radial-gradient(ellipse at 100% 58%,rgba(45,76,132,.12),transparent 36%),
+  linear-gradient(155deg,#080f19 0%,#04070d 58%,#08111b 100%);
 }
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(140,190,210,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,210,.05) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.10;
+ background-image:linear-gradient(rgba(140,190,210,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,210,.07) 1px,transparent 1px);
+ background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 78%);
+}
 header{
- position:relative;z-index:2;min-height:82px;padding:14px clamp(18px,4vw,56px);
+ position:relative;z-index:2;min-height:78px;padding:13px clamp(16px,4vw,52px);
  display:flex;align-items:center;gap:15px;
- background:rgba(6,11,18,.76);border-bottom:1px solid rgba(115,183,203,.16);
- box-shadow:0 12px 40px rgba(0,0,0,.2);backdrop-filter:blur(18px)
+ background:rgba(5,12,20,.88);border-bottom:1px solid var(--line);
+ box-shadow:0 10px 35px rgba(0,0,0,.2);backdrop-filter:blur(18px);
 }
 .logo{
- position:relative;width:49px;height:49px;flex:none;border-radius:16px;display:grid;place-items:center;
- color:#06131b;font:800 25px Georgia,serif;letter-spacing:-2px;
- background:linear-gradient(145deg,#b7f4ed 0%,#5ccbcf 46%,#527fe8 100%);
- box-shadow:0 0 0 1px rgba(190,255,249,.4),0 0 30px rgba(83,211,219,.22),inset 0 1px 0 #fff8
+ position:relative;width:48px;height:48px;flex:none;border-radius:15px;
+ display:grid;place-items:center;color:#06131b;font:800 25px Georgia,serif;
+ background:linear-gradient(145deg,#e1fff8 0%,#79ded9 45%,#7195ed 100%);
+ box-shadow:0 0 0 1px rgba(225,255,248,.42),0 0 28px rgba(83,211,219,.20),inset 0 1px 0 #fff;
 }
-.logo:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(99,229,225,.2);border-radius:19px}
+.logo:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(131,232,225,.18);border-radius:19px}
 header h2{margin:0;color:#eafaff;font-size:17px;letter-spacing:3px;font-weight:700}
-header small{display:block;margin-top:5px;color:#8ca8b8;font-size:11px;letter-spacing:.25px}
-header:after{content:"PERSONAL INTELLIGENCE";margin-right:auto;color:#617d91;font:10px/1.2 "Segoe UI",sans-serif;letter-spacing:2.2px}
-main{position:relative;z-index:1;width:min(100% - 32px,960px);max-width:960px;margin:0 auto;padding:clamp(22px,4vw,48px) 0 28px;flex:1;display:flex;flex-direction:column;gap:24px}
+header small{display:block;margin-top:5px;color:var(--muted);font-size:11px;letter-spacing:.3px}
+header:after{content:"PERSONAL INTELLIGENCE";margin-right:auto;color:#6d8798;font:10px/1.2 "Segoe UI",sans-serif;letter-spacing:2px}
+main{
+ position:relative;z-index:1;width:min(calc(100% - 36px),960px);max-width:960px;
+ margin:0 auto;padding:clamp(20px,4vw,44px) 0 28px;flex:1;
+ display:flex;flex-direction:column;gap:20px;
+}
 .welcome{
- position:relative;isolation:isolate;overflow:hidden;min-height:320px;margin:4px 0 0;padding:36px 22px 30px;
+ position:relative;isolation:isolate;overflow:hidden;min-height:315px;margin:2px 0 0;padding:30px 20px;
  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
- border:1px solid rgba(104,196,207,.18);border-radius:28px;
- background:radial-gradient(ellipse at 50% 42%,rgba(35,111,132,.18),transparent 45%),linear-gradient(145deg,rgba(14,26,39,.92),rgba(7,13,22,.86));
- box-shadow:0 22px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)
+ border:1px solid var(--line);border-radius:26px;
+ background:radial-gradient(ellipse at 50% 38%,rgba(43,131,145,.17),transparent 46%),linear-gradient(145deg,rgba(14,27,42,.96),rgba(6,12,20,.96));
+ box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.035);
 }
 .welcome:before{
- content:"";position:absolute;z-index:-1;width:178px;height:178px;top:24px;left:calc(50% - 89px);border-radius:50%;
- border:1px solid rgba(99,229,225,.28);
- box-shadow:0 0 0 13px rgba(99,229,225,.025),0 0 0 28px rgba(99,229,225,.018),0 0 58px rgba(63,206,214,.14),inset 0 0 35px rgba(71,196,207,.1);
- animation:athenaPulse 7s ease-in-out infinite
-}
-.welcome:after{content:"";position:absolute;z-index:-1;top:50px;left:calc(50% - 55px);width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4fffa 0,#73deda 13%,#24718a 43%,#0c2137 70%,#07111d 100%);box-shadow:0 0 36px rgba(91,226,223,.3),inset -12px -15px 25px #020711;animation:coreFloat 6s ease-in-out infinite}
-@keyframes athenaPulse{0%,100%{transform:scale(.97);opacity:.75}50%{transform:scale(1.035);opacity:1}}
-@keyframes coreFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.welcome h1{margin:165px 0 7px;color:#e8fbff;font-size:clamp(25px,4vw,36px);font-weight:500;letter-spacing:-.7px;text-shadow:0 0 30px rgba(99,229,225,.16)}
-.welcome p{margin:0;color:#9eb4c3;line-height:2;font-size:13px}
-#chat{display:flex;flex-direction:column;gap:13px;padding:0 2px 14px;min-height:0}
-.message{max-width:min(86%,760px);padding:14px 18px;border-radius:18px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;box-shadow:0 9px 28px rgba(0,0,0,.16)}
-.user{align-self:flex-start;background:linear-gradient(145deg,#17263b,#111d2e);border:1px solid rgba(94,145,255,.23);color:#eaf1ff;border-bottom-left-radius:5px}
-.athena{align-self:flex-end;background:linear-gradient(145deg,rgba(13,34,42,.96),rgba(9,20,30,.96));border:1px solid rgba(99,229,225,.2);color:#e9fbfa;border-bottom-right-radius:5px}
-form.composer{
- position:sticky;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;
- padding:13px;background:rgba(8,15,24,.92);border:1px solid rgba(99,229,225,.22);border-radius:22px;
- box-shadow:0 16px 55px rgba(0,0,0,.42),0 0 32px rgba(60,186,197,.07);backdrop-filter:blur(20px)
-}
-form.composer .composer-input{display:block;flex:none;width:100%;min-height:54px;padding:15px 17px;background:#070e17;border:1px solid rgba(112,164,188,.18);border-radius:14px;color:var(--ink);font:14px Tahoma,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
-form.composer .composer-input:focus{border-color:rgba(99,229,225,.55);box-shadow:0 0 0 3px rgba(99,229,225,.07)}
-input::placeholder{color:#71889b}
-.composer-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding:0;background:transparent;border:0}
-.composer-toolbar button{flex:1 1 auto;min-width:0;min-height:40px;padding:9px 12px;border-radius:11px;font:12px Tahoma,sans-serif;white-space:nowrap;box-shadow:none}
-button{border:1px solid rgba(99,229,225,.24);background:linear-gradient(145deg,#173c49,#102936);color:#d8fbf8;cursor:pointer;transition:transform .18s,border-color .18s,filter .18s}
-button:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(99,229,225,.58);filter:brightness(1.13)}
-button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-button:disabled{opacity:.5;cursor:wait}
-.composer-toolbar .send-button{background:linear-gradient(135deg,#a8eee5,#59cbd0 55%,#6b9af1);border:0;color:#06141b;font-weight:800;box-shadow:0 5px 20px rgba(75,204,208,.16)}
-.composer-toolbar .attachButton,.composer-toolbar .voiceButton{background:#101d2a;border-color:rgba(126,161,188,.18);color:#b5c8d7}
-.composer-toolbar .voiceButton.active{background:#123d43;border-color:rgba(99,229,225,.55);color:#eaffff}
-#attachmentInput{display:none}
-#attachmentList{display:flex;gap:7px;flex-wrap:wrap;width:100%;padding:0 2px}
-.attachmentChip{background:#142331;border:1px solid rgba(99,229,225,.18);border-radius:10px;padding:7px 10px;font-size:12px;color:#d9edf0}
-.removeAttachment{padding:2px 7px;margin-right:6px;background:#482c38;border:0;color:#ffe4ec;font-size:11px}
-#voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;color:#819aaa;font-size:11px}
-footer{position:relative;z-index:1;text-align:center;padding:16px;color:#60798c;font:10px "Segoe UI",Tahoma,sans-serif;letter-spacing:1.6px}
-::selection{background:#4cbfc1;color:#041017}
-@media(min-width:1100px){main{padding-top:42px}.welcome{min-height:350px}}
-@media(max-width:600px){
- header{min-height:70px;padding:11px 17px}.logo{width:43px;height:43px;border-radius:14px}header h2{font-size:15px}header:after{font-size:8px;letter-spacing:1px}
- main{width:calc(100% - 20px);padding-top:18px;gap:16px}
- .welcome{min-height:290px;border-radius:22px;padding:25px 14px}.welcome:before{top:19px;width:158px;height:158px;left:calc(50% - 79px)}.welcome:after{top:43px;width:94px;height:94px;left:calc(50% - 47px)}
- .welcome h1{margin-top:151px;font-size:26px}.welcome p{font-size:12px}
- .message{max-width:94%;padding:12px 14px;font-size:13px}
- form.composer{padding:9px;gap:8px;border-radius:18px;bottom:6px}
- .composer-toolbar{gap:6px}.composer-toolbar button{flex:1 1 calc(33.333% - 6px);padding:8px 5px;font-size:11px;min-height:39px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
-
-/* ATHENA Identity System — v2 refinement */
-:root{
- --void:#04070c;--surface:#0a121d;--surface-2:#101d2b;
- --line:rgba(99,229,225,.24);--cyan:#83f0e7;--blue:#729cff;
- --gold:#d8bd83;--ink:#f2fbff;--muted:#9bb0c0;
-}
-body{
- background:
-  radial-gradient(ellipse at 50% -22%,rgba(54,143,157,.30),transparent 48%),
-  radial-gradient(ellipse at 4% 72%,rgba(55,83,145,.13),transparent 34%),
-  radial-gradient(ellipse at 100% 48%,rgba(38,121,119,.10),transparent 32%),
-  linear-gradient(155deg,#070d16 0%,#03060b 58%,#08111b 100%);
-}
-header{
- min-height:88px;
- border-bottom-color:rgba(131,240,231,.24);
- background:linear-gradient(90deg,rgba(5,12,20,.97),rgba(9,20,30,.88),rgba(5,12,20,.97));
-}
-.logo{
- border-radius:17px;
- background:linear-gradient(145deg,#e1fff8 0%,#7ce4dd 40%,#7396ed 100%);
- box-shadow:0 0 0 1px rgba(225,255,248,.48),0 0 38px rgba(83,211,219,.28),inset 0 1px 0 #fff;
-}
-header h2{letter-spacing:4px;text-shadow:0 0 22px rgba(131,240,231,.18)}
-header small{letter-spacing:.8px}
-main{width:min(100% - 36px,1000px);gap:26px}
-.welcome{
- min-height:350px;
- border-color:rgba(131,240,231,.25);
- background:
-  linear-gradient(120deg,transparent 0 49.8%,rgba(131,240,231,.035) 50%,transparent 50.2%),
-  radial-gradient(ellipse at 50% 35%,rgba(58,148,158,.20),transparent 44%),
-  linear-gradient(145deg,rgba(13,27,42,.97),rgba(5,11,19,.96));
- box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.055),inset 0 0 70px rgba(65,174,180,.035);
-}
-.welcome:before{
- border-color:rgba(131,240,231,.38);
- box-shadow:0 0 0 12px rgba(131,240,231,.035),0 0 0 27px rgba(131,240,231,.02),0 0 75px rgba(63,206,214,.19),inset 0 0 42px rgba(71,196,207,.14);
+ content:"";position:absolute;z-index:-1;width:168px;height:168px;top:24px;left:calc(50% - 84px);border-radius:50%;
+ border:1px solid rgba(131,232,225,.32);
+ box-shadow:0 0 0 12px rgba(131,232,225,.025),0 0 0 26px rgba(131,232,225,.015),0 0 58px rgba(63,206,214,.14),inset 0 0 35px rgba(71,196,207,.1);
+ animation:athenaPulse 7s ease-in-out infinite;
 }
 .welcome:after{
- background:radial-gradient(circle at 34% 27%,#f0fffc 0,#a8fff1 10%,#54c9ce 30%,#27648a 55%,#101e39 78%,#07111d 100%);
- box-shadow:0 0 48px rgba(91,226,223,.42),0 0 100px rgba(76,144,230,.12),inset -14px -18px 30px #020711;
+ content:"";position:absolute;z-index:-1;top:51px;left:calc(50% - 52px);width:104px;height:104px;border-radius:50%;
+ background:radial-gradient(circle at 34% 27%,#f0fffc 0,#a8fff1 10%,#54c9ce 31%,#27648a 57%,#101e39 80%,#07111d 100%);
+ box-shadow:0 0 42px rgba(91,226,223,.34),inset -13px -16px 27px #020711;animation:coreFloat 6s ease-in-out infinite;
 }
-.welcome h1{color:#f0ffff;text-shadow:0 0 32px rgba(99,229,225,.24)}
-.message{backdrop-filter:blur(12px);box-shadow:0 12px 34px rgba(0,0,0,.24)}
-.user{border-color:rgba(114,156,255,.32);background:linear-gradient(145deg,#192b45,#101b2c)}
-.athena{border-color:rgba(131,240,231,.30);background:linear-gradient(145deg,rgba(13,39,47,.97),rgba(7,18,29,.98));box-shadow:0 10px 34px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.035)}
+@keyframes athenaPulse{0%,100%{transform:scale(.97);opacity:.75}50%{transform:scale(1.035);opacity:1}}
+@keyframes coreFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.welcome h1{margin:158px 0 7px;color:#f0ffff;font-size:clamp(25px,4vw,35px);font-weight:500;letter-spacing:-.5px;text-shadow:0 0 28px rgba(99,229,225,.18)}
+.welcome p{margin:0;color:#a6bbc8;line-height:2;font-size:13px}
+#chat{display:flex;flex-direction:column;gap:13px;padding:0 2px 14px;min-height:0}
+.message{
+ max-width:min(86%,760px);padding:13px 17px;border-radius:17px;line-height:2;
+ white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;box-shadow:0 9px 28px rgba(0,0,0,.18);
+}
+.user{align-self:flex-start;background:linear-gradient(145deg,#192b45,#101b2c);border:1px solid rgba(114,156,255,.28);color:#eaf1ff;border-bottom-left-radius:5px}
+.athena{align-self:flex-end;background:linear-gradient(145deg,rgba(13,38,47,.97),rgba(7,18,29,.98));border:1px solid rgba(131,232,225,.27);color:#e9fbfa;border-bottom-right-radius:5px}
 form.composer{
- border-color:rgba(131,240,231,.32);
- background:linear-gradient(145deg,rgba(10,22,33,.97),rgba(5,12,20,.97));
- box-shadow:0 20px 65px rgba(0,0,0,.48),0 0 34px rgba(60,186,197,.10),inset 0 1px rgba(255,255,255,.04);
+ position:sticky;bottom:9px;z-index:3;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;
+ padding:12px;background:rgba(8,16,25,.96);border:1px solid var(--line-strong);border-radius:20px;
+ box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 28px rgba(60,186,197,.07);backdrop-filter:blur(18px);
 }
-form.composer .composer-input{background:rgba(3,9,16,.88);border-color:rgba(131,176,197,.24)}
-.composer-toolbar .send-button{background:linear-gradient(135deg,#d9fff6,#83e6dc 48%,#88aaf4);box-shadow:0 6px 24px rgba(75,204,208,.22)}
-.composer-toolbar .attachButton,.composer-toolbar .voiceButton{background:linear-gradient(145deg,#142536,#0c1724);border-color:rgba(131,176,197,.23)}
-button:hover:not(:disabled){box-shadow:0 7px 22px rgba(75,204,208,.13)}
-footer{color:#7795a7}
+form.composer .composer-input{
+ display:block;flex:none;width:100%;min-height:52px;padding:13px 15px;
+ background:#050c15;border:1px solid rgba(125,170,190,.22);border-radius:13px;color:var(--ink);
+ font:14px Tahoma,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+form.composer .composer-input:focus{border-color:rgba(131,232,225,.58);box-shadow:0 0 0 3px rgba(131,232,225,.07)}
+input::placeholder{color:#71899a}
+.composer-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%;padding:0;background:transparent;border:0}
+.composer-toolbar button{flex:1 1 auto;min-width:0;min-height:40px;padding:9px 10px;border-radius:10px;font:12px Tahoma,sans-serif;white-space:nowrap;box-shadow:none}
+button{
+ border:1px solid rgba(131,232,225,.23);border-radius:11px;
+ background:linear-gradient(145deg,#173744,#102532);color:#d8fbf8;cursor:pointer;
+ transition:transform .18s,border-color .18s,filter .18s,box-shadow .18s;
+}
+button:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(131,232,225,.55);filter:brightness(1.1);box-shadow:0 6px 18px rgba(75,204,208,.10)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.composer-toolbar .send-button{background:linear-gradient(135deg,#d9fff6,#83e6dc 48%,#88aaf4);border:0;color:#06141b;font-weight:800;box-shadow:0 5px 20px rgba(75,204,208,.16)}
+.composer-toolbar .attachButton,.composer-toolbar .voiceButton{background:#101d2a;border-color:rgba(126,161,188,.20);color:#c0d0dc}
+.composer-toolbar .voiceButton.active{background:#123d43;border-color:rgba(131,232,225,.58);color:#eaffff}
+#attachmentInput,#galleryInput,#musicInput{display:none}
+#attachmentList{display:flex;gap:7px;flex-wrap:wrap;width:100%;padding:0 2px}
+.attachmentChip{background:#142331;border:1px solid rgba(131,232,225,.18);border-radius:10px;padding:7px 10px;font-size:12px;color:#d9edf0}
+.removeAttachment{padding:2px 7px;margin-right:6px;background:#482c38;border:0;color:#ffe4ec;font-size:11px}
+#voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;color:#8da5b5;font-size:11px}
+.account-card,.quality-card{
+ width:100%;margin:0;padding:17px 18px;border-radius:17px;
+ box-shadow:0 10px 28px rgba(0,0,0,.22);
+}
+.account-card{border:1px solid rgba(131,232,225,.24);background:linear-gradient(145deg,rgba(11,29,39,.97),rgba(6,14,23,.97))}
+.account-card h3{margin:0 0 8px;color:var(--cyan);font-size:16px}
+.account-card p{margin:7px 0;color:#a9bdc9;font-size:12px;line-height:1.9}
+.account-status{margin:10px 0 13px;padding:10px 12px;border-radius:10px;background:rgba(14,37,48,.72);border:1px solid rgba(131,232,225,.19);color:#d5f8f2;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.account-fields{display:grid;grid-template-columns:1fr;gap:9px}
+.account-fields input{width:100%;min-height:44px;padding:10px 12px;border:1px solid rgba(131,176,197,.25);border-radius:10px;background:#050d16;color:var(--ink);font:14px Tahoma,sans-serif;outline:none}
+.account-fields input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(131,232,225,.07)}
+.account-action{width:100%;margin-top:9px;min-height:42px}
+.account-note{font-size:11px!important;color:#829baa!important}
+.account-hidden{display:none!important}
+.quality-card{border:1px solid rgba(216,189,131,.32);background:linear-gradient(145deg,rgba(32,28,20,.94),rgba(10,15,19,.97))}
+.quality-card h3{margin:0 0 8px;color:var(--gold);font-size:15px}
+.quality-card p{margin:7px 0;color:#c9c0ad;font-size:12px;line-height:2}
+.quality-status{padding:9px 11px;margin:10px 0;border-radius:10px;background:rgba(25,27,25,.82);border:1px solid rgba(216,189,131,.22);color:#eee2c6;font-size:12px;line-height:1.9}
+.quality-actions{display:flex;gap:8px;flex-wrap:wrap}
+.quality-actions button{flex:1 1 160px;min-height:40px}
+.quality-actions .quality-deny{background:#1b2b2c;color:#dce9e7;border:1px solid rgba(131,176,197,.24);box-shadow:none}
+.quality-withdraw{background:#382c27;color:#ffe1c8;border-color:rgba(216,189,131,.25);box-shadow:none}
+footer{position:relative;z-index:1;text-align:center;padding:15px;color:#718a9a;font:10px "Segoe UI",Tahoma,sans-serif;letter-spacing:1.5px}
+::selection{background:#4cbfc1;color:#041017}
+@media(min-width:1100px){main{padding-top:38px}.welcome{min-height:335px}}
 @media(max-width:600px){
- main{width:calc(100% - 20px);gap:17px}
- .welcome{min-height:300px}
+ header{min-height:68px;padding:10px 15px}.logo{width:42px;height:42px;border-radius:13px}header h2{font-size:15px}header:after{font-size:7px;letter-spacing:1px}
+ main{width:calc(100% - 20px);padding-top:16px;gap:15px}
+ .welcome{min-height:285px;border-radius:21px;padding:22px 13px}
+ .welcome:before{top:18px;width:150px;height:150px;left:calc(50% - 75px)}
+ .welcome:after{top:43px;width:92px;height:92px;left:calc(50% - 46px)}
+ .welcome h1{margin-top:145px;font-size:25px}.welcome p{font-size:12px}
+ .message{max-width:94%;padding:11px 13px;font-size:13px}
+ form.composer{padding:9px;gap:8px;border-radius:17px;bottom:5px}
+ .composer-toolbar{gap:6px}.composer-toolbar button{flex:1 1 calc(33.333% - 6px);padding:8px 5px;font-size:11px;min-height:38px}
+ .account-card,.quality-card{padding:14px}
+ .quality-actions button{flex:1 1 100%}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
