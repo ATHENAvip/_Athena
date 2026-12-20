@@ -95,6 +95,7 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
 <button id="voiceButton" class="voiceButton" type="button" aria-pressed="false">🔊 فعال‌سازی صدا</button>
 <button id="sendButton" class="send-button" type="submit">ارسال</button>
+<button id="evolutionButton" class="attachButton" type="button" title="اجرای خودارزیابی آتنا">🧬 خودارزیابی</button>
 </div>
 <div id="attachmentList" aria-live="polite"></div>
 <div id="voiceStatus" class="voiceStatus" aria-live="polite">برای صحبت، دکمهٔ میکروفون را بزن.</div>
@@ -111,6 +112,7 @@ const input=document.getElementById("messageInput");
 const chat=document.getElementById("chat");
 const welcome=document.getElementById("welcome");
 const sendButton=document.getElementById("sendButton");
+const evolutionButton=document.getElementById("evolutionButton");
 const micButton=document.getElementById("micButton");
 const voiceButton=document.getElementById("voiceButton");
 const voiceStatus=document.getElementById("voiceStatus");
@@ -214,6 +216,31 @@ voiceButton.addEventListener("click",()=>{
  voiceStatus.textContent="صدای آتنا روشن شد. پاسخ بعدی با موتور صوتی سرور تولید می‌شود.";
 });
 
+evolutionButton.addEventListener("click",async()=>{
+ if(!ready||evolutionButton.disabled)return;
+ evolutionButton.disabled=true;
+ const previousLabel=evolutionButton.textContent;
+ evolutionButton.textContent="در حال ارزیابی...";
+ voiceStatus.textContent="آتنا در حال بررسی محدود کیفیت پاسخ‌گویی و تهیه پیشنهادهای بهبود است.";
+ try{
+  session=await getValidSession();
+  const {data,error}=await supabaseClient.functions.invoke("athena-evolution",{body:{}});
+  if(error){
+   let message=error.message||"اجرای خودارزیابی ناموفق بود.";
+   try{const detail=await error.context.json();if(detail?.error)message=detail.error;}catch{}
+   throw new Error(message);
+  }
+  if(!data?.ok)throw new Error(data?.error||"نتیجه معتبری دریافت نشد.");
+  addMessage("🧬 گزارش خودارزیابی آتنا\n\n"+(data.summary||"ارزیابی انجام شد.")+"\n\nیافته‌ها:\n"+(data.findings||[]).map((f,i)=>(i+1)+". ["+f.area+" / اطمینان: "+f.confidence+"] "+f.observation).join("\n")+"\n\nپیشنهادهای نیازمند تأیید:\n"+((data.proposals||[]).length?(data.proposals||[]).map((p,i)=>(i+1)+". "+p.title+" (ریسک: "+p.risk_level+")\n"+p.rationale).join("\n\n"):"فعلاً پیشنهادی ثبت نشد.")+"\n\nشناسه چرخه: "+data.cycleId,"athena");
+  voiceStatus.textContent="خودارزیابی تمام شد. پیشنهادها فقط ثبت شده‌اند و بدون تأیید تو اجرا نمی‌شوند.";
+ }catch(error){
+  voiceStatus.textContent="خودارزیابی انجام نشد: "+(error.message||"خطای نامشخص");
+ }finally{
+  evolutionButton.disabled=false;
+  evolutionButton.textContent=previousLabel;
+ }
+});
+ 
 async function getValidSession(){
  let {data,error}=await supabaseClient.auth.getSession();
  if(error)throw error;
