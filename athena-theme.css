@@ -300,3 +300,34 @@ form.composer{padding:10px 14px 8px;border-radius:38px;box-shadow:0 14px 42px rg
 .side-drawer summary:hover{color:#effff5;background:rgba(0,255,128,.06)}
 @media(min-width:601px){.sidebar{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,255,128,.24) transparent}.side-drawer{width:100%}.side-drawer summary{font-size:13px}.topbar{flex-direction:row-reverse;justify-content:flex-start}.topbar-status{flex:0 1 615px}.profile-mark{margin-inline-start:auto}}
 @media(max-width:600px){.profile-mark{margin:0}.side-drawer{width:auto}.side-drawer[open]{grid-column:1/-1}.side-drawer[open] .account-card,.side-drawer[open] .quality-card{max-height:48svh}.sidebar-bottom{display:none}}
+
+
+/* ATHENA reference finish: avatar, compact tool drawer and mobile navigation */
+.profile-mark{overflow:hidden;padding:0;background:#03130a;border-color:rgba(0,255,128,.78);box-shadow:0 0 18px rgba(0,255,128,.16)}
+.profile-mark img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;filter:saturate(1.08) contrast(1.04)}
+.profile-mark span,.profile-mark span:after{display:none}
+.tools-menu summary{font-size:12px;gap:7px;min-width:94px;padding-inline:12px;color:#caffdf;border:1px solid rgba(0,255,128,.28)}
+.tools-menu summary:focus-visible,.side-drawer summary:focus-visible{outline:2px solid #45ffad;outline-offset:3px}
+.tools-menu[open] summary{background:rgba(0,92,44,.72);border-color:#00e879}
+.composer-toolbar{max-width:min(100%,560px);border-top:1px solid rgba(0,255,128,.15);margin-top:5px}
+.composer-toolbar button{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.composer-toolbar button:active{transform:translateY(1px)}
+@media(max-width:600px){
+ .sidebar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"brand account" "nav nav" "privacy privacy";align-items:start;gap:7px}
+ .brand-block{grid-area:brand;min-width:0}
+ .side-nav{grid-area:nav;order:0;min-width:0}
+ .sidebar > .side-drawer:not(.privacy-drawer){grid-area:account;align-self:center;justify-self:stretch;max-width:none;min-width:0;width:100%;margin:0}
+ .sidebar > .privacy-drawer{grid-area:privacy;width:100%;max-width:none;margin:0}
+ .side-drawer summary{font-size:11px;padding:9px 10px}
+ .side-drawer[open] .account-card,.side-drawer[open] .quality-card{max-height:46svh;overflow:auto}
+ .profile-mark{width:45px;height:45px}
+ .profile-mark img{object-position:50% 18%}
+ .tools-menu{margin-right:2px}
+ .tools-menu summary{min-width:64px;min-height:32px;padding:3px 8px;font-size:10px;gap:4px}
+ .tools-dots{font-size:16px}
+ .composer-toolbar{max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .composer-toolbar button{width:100%;min-width:0;min-height:39px;font-size:11px;padding:6px}
+}
+@media(min-width:601px){
+ .profile-mark{width:clamp(60px,5.2vw,82px);height:clamp(60px,5.2vw,82px)}
+}
