@@ -240,7 +240,7 @@ async function loadQualityConsent(user){
    ?"رضایت قبلی پس گرفته شده است؛ مکالمات این حساب نباید وارد بررسی انسانی جدید شوند."
    :"موافقتی برای بررسی انسانی ثبت نشده است؛ می‌توانی عادی از آتنا استفاده کنی.");
  }
- qualityConsentActions.classList.toggle("account-hidden",qualityConsentResolved);
+ qualityConsentActions.classList.toggle("account-hidden",qualityConsentResolved&&latest?.decision==="granted");
  withdrawQualityConsent.classList.toggle("account-hidden",!qualityConsentResolved||latest?.decision!=="granted");
  return qualityConsentResolved;
 }
