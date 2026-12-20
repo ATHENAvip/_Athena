@@ -396,6 +396,7 @@ evolutionButton.addEventListener("click",async()=>{
 });
  
 const ATHENA_IDENTITY_KEY="athena_identity_v1";
+const ATHENA_AUTH_STORAGE_KEY="sb-eejtrqhdphcpasfzflmt-auth-token";
 
 function rememberAthenaIdentity(user){
  if(!user?.id)throw new Error("شناسه کاربری معتبر دریافت نشد.");
@@ -430,7 +431,8 @@ async function getValidSession(){
   throw new Error("نشست قبلی قابل تأیید یا بازیابی نیست. برای جلوگیری از ساخت شناسه تازه و جدا شدن حافظه، آتنا ورود ناشناس جدیدی انجام نداد. نشست فعلی را حفظ کن و پیش از هر اقدامی برای بازیابی دسترسی بررسی کنیم.");
  }
  const previousIdentity=localStorage.getItem(ATHENA_IDENTITY_KEY);
- if(previousIdentity){
+ const hasLegacySessionData=Boolean(localStorage.getItem(ATHENA_AUTH_STORAGE_KEY));
+ if(previousIdentity||hasLegacySessionData){
   throw new Error("نشست ذخیره‌شده پیدا نشد، اما این مرورگر قبلاً به یک شناسه آتنا متصل بوده است. برای جلوگیری از ساخت حساب ناشناس تازه و گسستن حافظه، ورود خودکار متوقف شد.");
  }
  const {data:signInData,error:signInError}=await supabaseClient.auth.signInAnonymously();
@@ -448,6 +450,7 @@ async function initializeAthena(){
  sendButton.textContent="در حال آماده‌سازی...";
  try{
   session=await getValidSession();
+  renderAccountState(session.user);
   const {data:stored,error:memoryError}=await supabaseClient
    .from("athena_memory")
    .select("role,content")
