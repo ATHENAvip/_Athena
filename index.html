@@ -196,6 +196,18 @@ const accountStatus=document.getElementById("accountStatus");
 const accountEmailStep=document.getElementById("accountEmailStep");
 const accountPasswordStep=document.getElementById("accountPasswordStep");
 const accountEmailInput=document.getElementById("accountEmail");
+// حذف نویسه‌های نامرئی جهت‌دهی متن که ممکن است هنگام کپی ایمیل فارسی وارد شوند.
+function normalizeAccountEmail(value){
+ return String(value||"").replace(/[\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]/g,"").trim();
+}
+accountEmailInput.addEventListener("input",()=>{
+ const normalized=normalizeAccountEmail(accountEmailInput.value);
+ if(accountEmailInput.value!==normalized){
+  const position=accountEmailInput.selectionStart;
+  accountEmailInput.value=normalized;
+  if(position!==null)accountEmailInput.setSelectionRange(Math.max(0,position),Math.max(0,position));
+ }
+});
 const accountPasswordInput=document.getElementById("accountPassword");
 const accountPasswordConfirm=document.getElementById("accountPasswordConfirm");
 const linkEmailButton=document.getElementById("linkEmailButton");
@@ -316,7 +328,8 @@ async function refreshAccountState(){
 
 linkEmailButton.addEventListener("click",async()=>{
  if(accountBusy)return;
- const email=accountEmailInput.value.trim();
+ const email=normalizeAccountEmail(accountEmailInput.value);
+ accountEmailInput.value=email;
  if(!email||!accountEmailInput.checkValidity()){
   accountMessage("یک نشانی ایمیل معتبر وارد کن.");
   accountEmailInput.focus();
