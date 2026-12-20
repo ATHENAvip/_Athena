@@ -242,22 +242,43 @@ evolutionButton.addEventListener("click",async()=>{
  }
 });
  
+const ATHENA_IDENTITY_KEY="athena_identity_v1";
+
+function rememberAthenaIdentity(user){
+ if(!user?.id)throw new Error("شناسه کاربری معتبر دریافت نشد.");
+ const knownId=localStorage.getItem(ATHENA_IDENTITY_KEY);
+ if(knownId&&knownId!==user.id){
+  throw new Error("شناسه نشست با شناسه ثبت‌شده این مرورگر متفاوت است. برای جلوگیری از جدا شدن حافظه، ورود ادامه پیدا نکرد.");
+ }
+ localStorage.setItem(ATHENA_IDENTITY_KEY,user.id);
+}
+
 async function getValidSession(){
  const {data,error}=await supabaseClient.auth.getSession();
  if(error)throw error;
  let current=data.session;
  if(current?.access_token){
   const {data:userData,error:userError}=await supabaseClient.auth.getUser(current.access_token);
-  if(!userError&&userData?.user)return current;
+  if(!userError&&userData?.user){
+   rememberAthenaIdentity(userData.user);
+   return current;
+  }
   if(current.refresh_token){
    const {data:refreshData,error:refreshError}=await supabaseClient.auth.refreshSession(current);
    if(!refreshError&&refreshData?.session?.access_token){
     current=refreshData.session;
     const {data:verifiedData,error:verifyError}=await supabaseClient.auth.getUser(current.access_token);
-    if(!verifyError&&verifiedData?.user)return current;
+    if(!verifyError&&verifiedData?.user){
+     rememberAthenaIdentity(verifiedData.user);
+     return current;
+    }
    }
   }
   throw new Error("نشست قبلی قابل تأیید یا بازیابی نیست. برای جلوگیری از ساخت شناسه تازه و جدا شدن حافظه، آتنا ورود ناشناس جدیدی انجام نداد. نشست فعلی را حفظ کن و پیش از هر اقدامی برای بازیابی دسترسی بررسی کنیم.");
+ }
+ const previousIdentity=localStorage.getItem(ATHENA_IDENTITY_KEY);
+ if(previousIdentity){
+  throw new Error("نشست ذخیره‌شده پیدا نشد، اما این مرورگر قبلاً به یک شناسه آتنا متصل بوده است. برای جلوگیری از ساخت حساب ناشناس تازه و گسستن حافظه، ورود خودکار متوقف شد.");
  }
  const {data:signInData,error:signInError}=await supabaseClient.auth.signInAnonymously();
  if(signInError)throw signInError;
@@ -265,6 +286,7 @@ async function getValidSession(){
  if(!current?.access_token)throw new Error("نشست کاربری ناشناس ساخته نشد.");
  const {data:userData,error:userError}=await supabaseClient.auth.getUser(current.access_token);
  if(userError||!userData?.user)throw new Error("اعتبار نشست کاربری تأیید نشد؛ صفحه را تازه‌سازی کن.");
+ rememberAthenaIdentity(userData.user);
  return current;
 }
 
