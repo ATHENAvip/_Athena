@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#030805",
-  "theme_color": "#06120c",
+  "background_color": "#010603",
+  "theme_color": "#010603",
   "icons": [
     {
       "src": "./icons/athena-192.svg",
