@@ -342,3 +342,14 @@ form.composer{padding:10px 14px 8px;border-radius:38px;box-shadow:0 14px 42px rg
  .profile-mark{order:1;margin:0}
  .topbar-status{order:0}
 }
+
+
+/* Dedicated information panels: keep About and Help separate from privacy consent */
+.info-drawer .account-card,.info-drawer .quality-card{padding:12px 13px}
+.info-drawer h3{margin:0 0 8px;color:#caffdf;font-size:14px}
+.info-drawer p{margin:7px 0;color:#d4eadd;font-size:12px;line-height:1.9}
+@media(max-width:600px){
+ .sidebar{grid-template-areas:"brand account" "nav nav" "privacy privacy" "info info"}
+ .sidebar > .info-drawer{grid-area:info;width:100%;max-width:none;margin:0}
+ .info-drawer[open] .account-card,.info-drawer[open] .quality-card{max-height:42svh;overflow:auto}
+}
