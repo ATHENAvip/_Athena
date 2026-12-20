@@ -36,7 +36,7 @@ Both tables have RLS enabled. Authenticated users can read only rows whose owner
 - Log failures without storing API keys, access tokens, raw private prompts, or unnecessary personal data.
 
 ## Implementation order
-1. Preserve and test account/session continuity and memory ownership. This is the current highest-priority reliability issue.
+1. Preserve and test account/session continuity and memory ownership. The client now attempts refresh and refuses to create a replacement anonymous identity when an existing session cannot be validated; browser-level recovery testing remains required.
 2. Inspect the existing chat function and repository before integrating the evolution worker.
 3. Implement a server-only self-review worker that writes cycle/proposal records.
 4. Add a verified daily scheduler using Supabase Cron + Vault, after confirming the correct owner identity and secret path.
@@ -49,6 +49,7 @@ Both tables have RLS enabled. Authenticated users can read only rows whose owner
 - The web app includes an owner-triggered `🧬 خودارزیابی` control that invokes the function.
 - Proposals are recorded as pending and require owner approval; the worker does not change production code.
 - Recurring scheduling is not active yet. The database currently contains more than one anonymous user identity, so a scheduled owner scope must not be guessed or hardcoded. First confirm which account is the intended owner and validate one successful authenticated cycle.
-- Runtime invocation has not yet been verified from a signed-in browser session. Required server secrets (`SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY`) must be present in the Edge Function environment.
+- The session-continuity guard is deployed in `index.html`: an existing but invalid session is refreshed once and then blocked with a recovery message; it is no longer locally signed out and silently replaced by a new anonymous identity. A truly absent session may still create its first anonymous identity.
+- The evolution function has no recorded invocations or cycle rows yet, so successful runtime execution is not established. Required server secrets (`SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY`) must be present in the Edge Function environment; the available project tools do not expose secret values or a safe presence-only listing.
 
 No production code is automatically modified by this foundation.
