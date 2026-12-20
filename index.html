@@ -76,6 +76,18 @@ form.composer #attachmentList{display:flex;gap:7px;flex-wrap:wrap;width:100%;pad
 form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;color:#8ebba0;font-size:12px}
 @media(max-width:520px){form.composer{padding:9px;gap:8px} .composer-toolbar{gap:6px;padding:7px} .composer-toolbar button{flex:1 1 calc(33.333% - 6px);font-size:12px;padding:8px 5px;min-height:40px}}
 
+
+/* Account continuity and recovery */
+.account-card{width:100%;margin:0 0 22px;padding:18px;border:1px solid #176a43;border-radius:18px;background:linear-gradient(145deg,rgba(8,31,18,.96),rgba(3,13,8,.96));box-shadow:0 12px 30px #0005}
+.account-card h3{margin:0 0 8px;color:#00e887;font-size:17px}
+.account-card p{margin:7px 0;color:#a8cbb6;font-size:12px;line-height:1.9}
+.account-status{margin:10px 0 13px;padding:10px 12px;border-radius:11px;background:#0a2114;border:1px solid #174b31;color:#c9ffdf;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.account-fields{display:grid;grid-template-columns:1fr;gap:9px}
+.account-fields input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #24583b;border-radius:10px;background:#020a05;color:#effff5}
+.account-action{width:100%;margin-top:9px;min-height:43px}
+.account-note{font-size:11px!important;color:#83a891!important}
+.account-hidden{display:none!important}
+
 </style>
 <link rel="stylesheet" href="./athena-theme.css?v=2">
 </head>
@@ -83,6 +95,26 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 <header><div class="logo">A</div><div><h2>ATHENA</h2><small>دستیار هوشمند شخصی</small></div></header>
 <main>
 <section class="welcome" id="welcome"><h1>سلام، من آتنا هستم.</h1><p>به فضای شخصی دستیار هوشمند خودت خوش آمدی.<br>از اینجا می‌توانیم گفت‌وگو را آغاز کنیم.</p></section>
+<section class="account-card" id="accountCard" aria-live="polite">
+<h3>🔐 حفظ و بازیابی حساب آتنا</h3>
+<p>با پیوند ایمیل به همین حساب، شناسه و حافظه فعلی حفظ می‌شود. از این بخش ثبت‌نام تازه انجام نمی‌شود.</p>
+<div class="account-status" id="accountStatus">در حال بررسی وضعیت حساب...</div>
+<div id="accountEmailStep">
+<div class="account-fields">
+<input id="accountEmail" type="email" inputmode="email" autocomplete="email" placeholder="نشانی ایمیل">
+</div>
+<button id="linkEmailButton" class="account-action" type="button">پیوند ایمیل به همین حساب</button>
+<p class="account-note">پس از دریافت پیام تأیید، پیوند را باز کن و دوباره همین صفحه را بیاور. تا آن زمان از خروج از حساب یا پاک‌کردن داده‌های مرورگر خودداری کن.</p>
+</div>
+<div id="accountPasswordStep" class="account-hidden">
+<div class="account-fields">
+<input id="accountPassword" type="password" autocomplete="new-password" placeholder="رمز عبور جدید (حداقل ۱۰ نویسه)">
+<input id="accountPasswordConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور">
+</div>
+<button id="setPasswordButton" class="account-action" type="button">ثبت رمز عبور برای حساب</button>
+<p class="account-note">رمز عبور فقط به سوپابیس ارسال می‌شود و در حافظه گفتگو یا پایگاه داده آتنا ذخیره نخواهد شد.</p>
+</div>
+</section>
 <section id="chat" aria-live="polite"></section>
 <form id="messageForm" class="composer">
 <input id="messageInput" class="composer-input" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
@@ -140,6 +172,127 @@ if(SpeechRecognition){
  recognition.onend=()=>{micButton.classList.remove("active");if(voiceStatus.textContent==="دارم گوش می‌دهم... صحبت کن.")voiceStatus.textContent="شنیدن صدا پایان یافت.";};
 }else{micButton.disabled=true;micButton.title="مرورگر از تشخیص گفتار پشتیبانی نمی‌کند";voiceStatus.textContent="تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از مرورگر کروم استفاده کن.";}
 let ready=false;
+
+const accountStatus=document.getElementById("accountStatus");
+const accountEmailStep=document.getElementById("accountEmailStep");
+const accountPasswordStep=document.getElementById("accountPasswordStep");
+const accountEmailInput=document.getElementById("accountEmail");
+const accountPasswordInput=document.getElementById("accountPassword");
+const accountPasswordConfirm=document.getElementById("accountPasswordConfirm");
+const linkEmailButton=document.getElementById("linkEmailButton");
+const setPasswordButton=document.getElementById("setPasswordButton");
+let accountBusy=false;
+
+function accountMessage(message){
+ accountStatus.textContent=message;
+}
+function renderAccountState(user){
+ if(!user){
+  accountMessage("وضعیت حساب هنوز تأیید نشده است.");
+  return;
+ }
+ if(user.is_anonymous){
+  accountEmailStep.classList.remove("account-hidden");
+  accountPasswordStep.classList.add("account-hidden");
+  accountMessage(user.email
+   ?"ایمیل ثبت شده اما تأیید نهایی نشده است. صندوق ورودی و پوشه هرزنامه را بررسی کن."
+   :"این حساب هنوز ناشناس است. ایمیل را به همین حساب پیوند بده تا حافظه فعلی محفوظ بماند.");
+  linkEmailButton.disabled=accountBusy||Boolean(user.email);
+  if(user.email)linkEmailButton.textContent="در انتظار تأیید ایمیل";
+  return;
+ }
+ accountEmailStep.classList.add("account-hidden");
+ if(user.email){
+  accountPasswordStep.classList.remove("account-hidden");
+  accountMessage("ایمیل به حساب فعلی پیوند خورده است. شناسه حساب حفظ شده؛ اکنون می‌توانی رمز عبور تعیین کنی.");
+  setPasswordButton.disabled=accountBusy;
+ }else{
+  accountPasswordStep.classList.add("account-hidden");
+  accountMessage("این حساب دائمی است. روش ورود آن در حال حاضر ایمیل نیست.");
+ }
+}
+
+async function refreshAccountState(){
+ const {data,error}=await supabaseClient.auth.getUser();
+ if(error)throw error;
+ if(data?.user){
+  rememberAthenaIdentity(data.user);
+  renderAccountState(data.user);
+ }
+ return data?.user||null;
+}
+
+linkEmailButton.addEventListener("click",async()=>{
+ if(accountBusy)return;
+ const email=accountEmailInput.value.trim();
+ if(!email||!accountEmailInput.checkValidity()){
+  accountMessage("یک نشانی ایمیل معتبر وارد کن.");
+  accountEmailInput.focus();
+  return;
+ }
+ accountBusy=true;linkEmailButton.disabled=true;
+ try{
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session?.user?.is_anonymous)throw new Error("این مرحله فقط برای پیوند ایمیل به حساب ناشناس فعلی است.");
+  const {error}=await supabaseClient.auth.updateUser(
+   {email},
+   {emailRedirectTo:window.location.origin+window.location.pathname}
+  );
+  if(error)throw error;
+  accountEmailInput.value="";
+  accountMessage("درخواست پیوند ارسال شد. ایمیل تأیید را باز کن؛ حساب و حافظه فعلی تا آن زمان تغییر شناسه نمی‌دهند.");
+  const user=await refreshAccountState();
+  if(user)renderAccountState(user);
+ }catch(error){
+  const code=error?.code||error?.status;
+  accountMessage(code==="email_exists"||error?.message?.includes("already registered")
+   ?"این ایمیل از قبل به حساب دیگری متصل است. برای جلوگیری از ادغام اشتباه، ورود یا انتقال حافظه را خودکار انجام ندادم."
+   :"پیوند ایمیل انجام نشد: "+(error.message||"خطای نامشخص"));
+ }finally{
+  accountBusy=false;
+  try{const user=await refreshAccountState();if(user?.is_anonymous&&!user.email)linkEmailButton.disabled=false;}catch{}
+ }
+});
+
+setPasswordButton.addEventListener("click",async()=>{
+ if(accountBusy)return;
+ const password=accountPasswordInput.value;
+ const confirmation=accountPasswordConfirm.value;
+ if(password.length<10){
+  accountMessage("رمز عبور باید دست‌کم ۱۰ نویسه داشته باشد.");
+  accountPasswordInput.focus();return;
+ }
+ if(password!==confirmation){
+  accountMessage("دو رمز عبور یکسان نیستند.");
+  accountPasswordConfirm.focus();return;
+ }
+ accountBusy=true;setPasswordButton.disabled=true;
+ try{
+  const {data:before,error:beforeError}=await supabaseClient.auth.getUser();
+  if(beforeError)throw beforeError;
+  if(!before?.user||before.user.is_anonymous||!before.user.email_confirmed_at){
+   throw new Error("ابتدا باید پیوند ایمیل را از طریق پیام تأیید کامل کنی.");
+  }
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error)throw error;
+  accountPasswordInput.value="";accountPasswordConfirm.value="";
+  const {error:refreshError}=await supabaseClient.auth.refreshSession();
+  if(refreshError)throw refreshError;
+  const user=await refreshAccountState();
+  if(!user||user.is_anonymous)throw new Error("رمز ثبت شد، اما تأیید دائمی‌شدن حساب کامل نشد. نشست را خارج نکن.");
+  accountMessage("حساب آتنا اکنون به ایمیل و رمز عبور متصل است. شناسه و حافظه فعلی حفظ شده‌اند.");
+ }catch(error){
+  accountMessage("ثبت رمز انجام نشد: "+(error.message||"خطای نامشخص"));
+ }finally{
+  accountBusy=false;
+  setPasswordButton.disabled=false;
+ }
+});
+
+supabaseClient.auth.onAuthStateChange((_event,newSession)=>{
+ if(newSession?.user)renderAccountState(newSession.user);
+});
 
 function renderAttachments(){
  attachmentList.replaceChildren();
