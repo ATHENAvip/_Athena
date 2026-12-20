@@ -242,13 +242,21 @@ evolutionButton.addEventListener("click",async()=>{
 });
  
 async function getValidSession(){
- let {data,error}=await supabaseClient.auth.getSession();
+ const {data,error}=await supabaseClient.auth.getSession();
  if(error)throw error;
  let current=data.session;
  if(current?.access_token){
   const {data:userData,error:userError}=await supabaseClient.auth.getUser(current.access_token);
   if(!userError&&userData?.user)return current;
-  await supabaseClient.auth.signOut({scope:"local"});
+  if(current.refresh_token){
+   const {data:refreshData,error:refreshError}=await supabaseClient.auth.refreshSession(current);
+   if(!refreshError&&refreshData?.session?.access_token){
+    current=refreshData.session;
+    const {data:verifiedData,error:verifyError}=await supabaseClient.auth.getUser(current.access_token);
+    if(!verifyError&&verifiedData?.user)return current;
+   }
+  }
+  throw new Error("نشست قبلی قابل تأیید یا بازیابی نیست. برای جلوگیری از ساخت شناسه تازه و جدا شدن حافظه، آتنا ورود ناشناس جدیدی انجام نداد. نشست فعلی را حفظ کن و پیش از هر اقدامی برای بازیابی دسترسی بررسی کنیم.");
  }
  const {data:signInData,error:signInError}=await supabaseClient.auth.signInAnonymously();
  if(signInError)throw signInError;
