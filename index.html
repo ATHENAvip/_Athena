@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05080e">
+<meta name="theme-color" content="#020a06">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="./icons/athena-192.svg">
 <title>ATHENA | آتنا</title>
 <style>/* Visual styles are maintained in athena-theme.css. */</style>
-<link rel="stylesheet" href="./athena-theme.css?v=3">
+<link rel="stylesheet" href="./athena-theme.css?v=4">
 </head>
 <body>
 <header><div class="logo">A</div><div><h2>ATHENA</h2><small>دستیار هوشمند شخصی</small></div></header>
@@ -52,7 +52,12 @@
 </section>
 <section id="chat" aria-live="polite"></section>
 <form id="messageForm" class="composer">
+<div class="composer-main">
 <input id="messageInput" class="composer-input" placeholder="پیامت را بنویس..." autocomplete="off" aria-label="پیام">
+<button id="sendButton" class="send-button" type="submit" aria-label="ارسال پیام">➤</button>
+</div>
+<details class="tools-menu">
+<summary aria-label="نمایش ابزارهای بیشتر"><span class="tools-dots">•••</span><span>ابزارها</span></summary>
 <div class="composer-toolbar" aria-label="ابزارهای ارسال">
 <button id="attachButton" class="attachButton" type="button" aria-label="افزودن فایل">📎 پیوست</button>
 <button id="galleryButton" class="attachButton" type="button" aria-label="انتخاب عکس از گالری">🖼️ گالری</button>
@@ -62,9 +67,9 @@
 <input id="attachmentInput" type="file" multiple accept="image/*,audio/*,application/pdf,text/plain,text/markdown,text/csv">
 <button id="micButton" class="voiceButton" type="button" aria-label="شروع گفتار">🎙️</button>
 <button id="voiceButton" class="voiceButton" type="button" aria-pressed="false">🔊 فعال‌سازی صدا</button>
-<button id="sendButton" class="send-button" type="submit">ارسال</button>
 <button id="evolutionButton" class="attachButton" type="button" title="اجرای خودارزیابی آتنا">🧬 خودارزیابی</button>
 </div>
+</details>
 <div id="attachmentList" aria-live="polite"></div>
 <div id="voiceStatus" class="voiceStatus" aria-live="polite">برای صحبت، دکمهٔ میکروفون را بزن.</div>
 </form>
