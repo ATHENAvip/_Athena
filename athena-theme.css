@@ -154,3 +154,117 @@ footer{position:relative;z-index:1;text-align:center;padding:12px;color:#5e806b;
  .quality-actions button{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* ATHENA reference-matched emerald chat shell */
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{display:block;background:#010603}
+body:before{opacity:.08;background-size:42px 42px;mask-image:linear-gradient(90deg,#000,transparent 90%)}
+.app-shell{direction:ltr;display:grid;grid-template-columns:268px minmax(0,1fr);width:100%;height:100svh;min-height:560px;overflow:hidden}
+.sidebar{direction:rtl;position:relative;z-index:5;display:flex;flex-direction:column;min-width:0;margin:14px 0 14px 10px;padding:15px 14px 13px;border:1px solid rgba(0,255,128,.72);border-radius:29px;background:linear-gradient(180deg,rgba(0,10,5,.98),rgba(1,12,7,.96));box-shadow:0 0 24px rgba(0,255,128,.12),inset 0 0 24px rgba(0,255,128,.025);overflow-y:auto}
+.brand-block{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:1px solid rgba(0,255,128,.24);padding:4px 0 18px}
+.brand-emblem{position:relative;width:150px;height:145px;display:flex;align-items:center;justify-content:center;color:#00f58a;text-shadow:0 0 20px rgba(0,255,128,.55)}
+.brand-a{font:italic 112px Georgia,serif;line-height:1;color:#00e982;text-shadow:0 0 20px rgba(0,255,128,.5)}
+.crown{position:absolute;top:3px;font-size:35px;color:#a6ffd0;text-shadow:0 0 14px #00e879}
+.laurel{position:absolute;bottom:2px;font-size:110px;transform:rotate(90deg);opacity:.85;color:#00e879}
+.brand-name{font-size:27px;font-weight:800;letter-spacing:1px;color:#20f9a0;text-shadow:0 0 16px rgba(0,255,128,.18)}
+.brand-subtitle{margin-top:5px;font:16px "Segoe UI",sans-serif;color:#00e879}
+.side-nav{display:flex;flex-direction:column;gap:9px;padding:24px 0}
+.nav-item{min-height:67px;display:flex;align-items:center;gap:18px;padding:9px 16px;border:1px solid rgba(0,255,128,.12);border-radius:17px;background:linear-gradient(100deg,rgba(5,19,11,.94),rgba(8,24,14,.9));color:#effff5;text-decoration:none;font-size:18px;transition:.18s}
+.nav-item:hover,.nav-item.active{border-color:rgba(0,255,128,.75);background:linear-gradient(100deg,rgba(0,92,44,.78),rgba(0,45,22,.95));box-shadow:0 0 18px rgba(0,255,128,.12)}
+.nav-icon{width:40px;text-align:center;color:#00ed88;font-size:34px;line-height:1}
+.sidebar-bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:8px}
+.version-card{min-height:83px;border:1px solid rgba(0,255,128,.25);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#eafff2;font-size:16px;background:rgba(0,17,8,.75)}
+.version-card small{color:#00e879;font-size:12px}.version-card i,.online-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#00f28a;box-shadow:0 0 13px #00f28a}
+.provider-card{min-height:68px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(0,255,128,.25);border-radius:17px;background:rgba(0,15,7,.8);color:#f1fff7;font:16px "Segoe UI",sans-serif}
+.google-mark{font:bold 30px "Segoe UI",sans-serif;color:#4285f4;text-shadow:2px 1px #fbbc05,-1px -1px #34a853}
+.side-drawer{margin-top:9px;border:1px solid rgba(0,255,128,.18);border-radius:12px;background:#06140b;overflow:hidden}
+.side-drawer summary{list-style:none;padding:11px 12px;color:#b9fbd2;cursor:pointer;font-size:12px;display:flex;justify-content:space-between}
+.side-drawer summary::-webkit-details-marker{display:none}
+.side-drawer[open]{overflow:visible}
+.side-drawer .account-card,.side-drawer .quality-card{border:0;border-top:1px solid rgba(0,255,128,.18);border-radius:0;padding:12px;background:#06140b}
+.workspace{direction:rtl;position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 30% 50%,rgba(0,80,38,.22),transparent 52%),linear-gradient(120deg,#010704,#020a05 55%,#010503)}
+.topbar{z-index:4;flex:none;min-height:90px;padding:18px clamp(18px,3vw,42px);display:flex;align-items:center;justify-content:flex-end;gap:24px;background:linear-gradient(180deg,rgba(0,7,3,.8),rgba(0,7,3,.15));border:0;box-shadow:none;backdrop-filter:none}
+.topbar:after{display:none}
+.topbar-status{min-width:min(620px,75%);min-height:76px;padding:12px 26px;display:flex;align-items:center;justify-content:center;gap:17px;border:1px solid rgba(0,255,128,.32);border-radius:31px;background:rgba(2,15,8,.76);box-shadow:inset 0 0 20px rgba(0,255,128,.035)}
+.topbar-status strong{font:700 25px "Segoe UI",sans-serif;color:#00ed8a;direction:ltr}
+.topbar-divider{height:30px;width:2px;background:#d7eee0;opacity:.8}
+.topbar-message{font-size:19px;color:#f0fff6}.topbar-message b{color:#00e879;font-size:27px;margin-right:5px}
+.online-dot{width:19px;height:19px;flex:none}
+.profile-mark{width:82px;height:82px;flex:none;border:1px solid #00e879;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 16px rgba(0,255,128,.08)}
+.profile-mark span{position:relative;width:30px;height:30px;border-radius:50%;background:#00d77a}
+.profile-mark span:after{content:"";position:absolute;top:30px;left:-9px;width:48px;height:21px;border-radius:25px 25px 10px 10px;background:#00d77a}
+.chat-stage{position:relative;isolation:isolate;flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:20px clamp(18px,3.8vw,48px) 24px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.chat-stage:before{content:"";position:absolute;z-index:-3;inset:0;background:radial-gradient(ellipse at 32% 45%,rgba(0,120,56,.19),transparent 38%),linear-gradient(135deg,transparent 62%,rgba(0,255,128,.06));pointer-events:none}
+.hero-visual{position:absolute;z-index:-2;left:0;top:0;bottom:0;width:min(48%,680px);overflow:hidden;pointer-events:none;opacity:.98}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:48% 18%;filter:contrast(1.05) saturate(1.12);mask-image:linear-gradient(90deg,#000 58%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 58%,transparent 100%)}
+.hero-glow{position:absolute;z-index:-1;left:22%;top:9%;width:360px;height:360px;border:1px solid rgba(0,255,128,.16);border-radius:50%;box-shadow:0 0 0 12px rgba(0,255,128,.025),0 0 0 28px rgba(0,255,128,.018),0 0 55px rgba(0,255,128,.1);pointer-events:none}
+.welcome{order:0;align-self:flex-end;width:min(55%,620px);min-height:0;margin:0;padding:20px 24px;border:1px solid rgba(0,255,128,.34);border-radius:19px;background:rgba(3,24,13,.83);box-shadow:0 12px 35px rgba(0,0,0,.24);text-align:right;align-items:flex-start;justify-content:center;backdrop-filter:blur(8px)}
+.welcome:before,.welcome:after{display:none}
+.welcome h1{margin:0 0 7px;align-self:flex-start;font-size:clamp(20px,2vw,28px)}
+.welcome p{align-self:flex-start;font-size:16px;line-height:1.9}
+#chat{position:relative;z-index:1;flex:1;min-height:80px;max-height:100%;overflow-y:auto;justify-content:flex-start;padding:12px 0 20px;scrollbar-width:thin;scrollbar-color:rgba(0,255,128,.35) transparent}
+.message{font-size:clamp(14px,1.35vw,19px);line-height:2.05;padding:15px 19px;border-radius:22px;max-width:min(66%,680px);backdrop-filter:blur(8px)}
+.user{align-self:flex-start;background:linear-gradient(145deg,rgba(12,33,20,.93),rgba(3,18,9,.94));border:1px solid rgba(0,255,128,.45);border-bottom-right-radius:5px}
+.athena{align-self:flex-end;background:linear-gradient(145deg,rgba(4,34,17,.94),rgba(2,16,8,.94));border:1px solid rgba(0,255,128,.75);border-bottom-left-radius:5px}
+form.composer{position:relative;bottom:auto;flex:none;width:100%;padding:10px 14px 8px;gap:5px;border:1px solid rgba(0,255,128,.8);border-radius:34px;background:rgba(2,13,7,.94);box-shadow:0 13px 42px rgba(0,0,0,.48),0 0 20px rgba(0,255,128,.08);backdrop-filter:blur(15px)}
+.composer-main{gap:12px;min-height:70px}
+form.composer .composer-input{min-height:66px;padding:16px 18px;border:0;background:transparent;font-size:18px}
+.composer-main .send-button{order:0;width:76px;height:62px;border-radius:19px;font-size:27px}
+.quick-attach{order:2;flex:none;width:58px;height:58px;border:0;background:transparent;color:#00ef8a;font-size:39px;box-shadow:none}
+.tools-menu{align-self:flex-start;margin:0 0 0 4px}
+.tools-menu summary{min-height:39px;min-width:76px;justify-content:center;border-radius:15px;background:rgba(3,30,15,.8);font-size:0}
+.tools-dots{font-size:22px}
+.composer-toolbar{padding:9px 2px 2px;max-width:520px;gap:10px}
+.composer-toolbar button{min-height:47px;min-width:76px;flex:0 0 auto;padding:8px 15px;border-radius:17px;font-size:15px}
+#attachmentList{padding:0 5px}
+#voiceStatus{padding:0 7px}
+footer{display:none}
+@media(max-width:850px){
+ .app-shell{grid-template-columns:205px minmax(0,1fr)}
+ .sidebar{margin:8px 0 8px 6px;padding:10px;border-radius:22px}
+ .brand-block{min-height:195px}.brand-emblem{width:115px;height:112px}.brand-a{font-size:88px}.crown{font-size:27px}.laurel{font-size:83px}
+ .brand-name{font-size:21px}.brand-subtitle{font-size:12px}.nav-item{min-height:54px;font-size:15px;gap:10px;padding:7px 10px}.nav-icon{font-size:27px;width:30px}
+ .topbar{min-height:72px;padding:10px 16px;gap:12px}.topbar-status{min-height:58px;padding:8px 13px;gap:10px}.topbar-status strong{font-size:19px}.topbar-message{font-size:14px}.profile-mark{width:58px;height:58px}
+ .chat-stage{padding:14px 16px 16px}.hero-visual{width:50%;opacity:.8}.welcome{width:62%}.message{max-width:78%}
+}
+@media(max-width:600px){
+ html,body{height:auto;min-height:100%;overflow:auto}
+ .app-shell{height:auto;min-height:100svh;display:flex;flex-direction:column;overflow:visible}
+ .sidebar{order:0;margin:7px 7px 0;padding:8px 10px;border-radius:18px;overflow:visible;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+ .brand-block{min-height:0;display:grid;grid-template-columns:45px 1fr;grid-template-rows:auto auto;justify-content:start;column-gap:9px;border:0;padding:2px 4px;text-align:right}
+ .brand-emblem{grid-row:1/3;width:42px;height:42px}.brand-a{font-size:39px}.crown{font-size:12px;top:-2px}.laurel{font-size:35px;bottom:-3px}
+ .brand-name{font-size:17px;align-self:end}.brand-subtitle{font-size:10px;align-self:start;margin:1px 0}
+ .side-nav{grid-column:1/-1;order:3;display:flex;flex-direction:row;gap:5px;padding:4px 0 1px;overflow-x:auto;scrollbar-width:none}
+ .side-nav::-webkit-scrollbar{display:none}
+ .nav-item{flex:1 0 auto;min-height:40px;padding:5px 9px;gap:5px;border-radius:11px;font-size:11px;justify-content:center;white-space:nowrap}
+ .nav-icon{width:auto;font-size:18px}
+ .sidebar-bottom{display:none}
+ .side-drawer{grid-column:2;grid-row:1;align-self:center;margin:0;min-width:92px}
+ .side-drawer summary{font-size:10px;padding:8px}
+ .side-drawer .account-card,.side-drawer .quality-card{position:relative;z-index:20;max-height:55svh;overflow:auto}
+ .workspace{overflow:visible;min-height:calc(100svh - 115px)}
+ .topbar{min-height:60px;padding:9px 12px;justify-content:center}
+ .topbar-status{min-width:0;width:calc(100% - 55px);min-height:46px;padding:6px 9px;border-radius:19px;gap:7px}
+ .topbar-status strong{font-size:15px}.topbar-divider{height:22px}.topbar-message{font-size:11px}.topbar-message b{font-size:18px}.online-dot{width:11px;height:11px}
+ .profile-mark{width:45px;height:45px}.profile-mark span{transform:scale(.7)}
+ .chat-stage{min-height:calc(100svh - 185px);padding:10px 10px 12px;gap:9px;overflow:visible}
+ .hero-visual{position:fixed;top:145px;bottom:125px;left:0;width:60%;opacity:.48}
+ .hero-visual img{object-position:48% 12%;mask-image:linear-gradient(90deg,#000 10%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 100%)}
+ .hero-glow{left:5%;top:12%;width:210px;height:210px}
+ .welcome{width:min(78%,390px);padding:12px 14px;border-radius:15px}
+ .welcome h1{font-size:18px}.welcome p{font-size:12px}
+ #chat{min-height:190px;max-height:none;overflow:visible;padding:7px 0 12px}
+ .message{max-width:92%;font-size:13px;padding:10px 12px;line-height:1.9}
+ form.composer{position:sticky;bottom:5px;z-index:8;padding:6px 8px 5px;border-radius:22px;gap:3px}
+ .composer-main{min-height:51px;gap:5px}
+ form.composer .composer-input{min-height:49px;padding:9px 8px;font-size:13px}
+ .composer-main .send-button{width:48px;height:47px;border-radius:14px;font-size:21px}
+ .quick-attach{width:39px;height:44px;font-size:29px}
+ .tools-menu summary{min-height:31px;min-width:52px;padding:2px 8px;border-radius:10px}
+ .tools-dots{font-size:17px}
+ .composer-toolbar{gap:5px;padding-top:6px}
+ .composer-toolbar button{min-height:37px;min-width:0;flex:1 1 calc(33% - 5px);padding:6px 7px;font-size:11px;border-radius:11px}
+ #voiceStatus{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.nav-item{transition:none}}
