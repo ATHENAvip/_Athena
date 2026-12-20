@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="./icons/athena-192.svg">
 <title>ATHENA | آتنا</title>
 <style>/* Visual styles are maintained in athena-theme.css. */</style>
-<link rel="stylesheet" href="./athena-theme.css?v=7">
-<!-- ATHENA theme bundle: CSS v7 / shell cache v4 / RTL header alignment -->
+<link rel="stylesheet" href="./athena-theme.css?v=8">
+<!-- ATHENA theme bundle: CSS v8 / shell cache v5 / navigation panels -->
 </head>
 <body>
 <div class="app-shell">
@@ -28,8 +28,8 @@
       <a class="nav-item active" href="#chat"><span class="nav-icon">⌂</span><span>خانه</span></a>
       <a class="nav-item" href="#chat"><span class="nav-icon">◈</span><span>حافظه من</span></a>
       <a class="nav-item" href="#accountCard"><span class="nav-icon">⚙</span><span>تنظیمات و حساب</span></a>
-      <a class="nav-item" href="#qualityConsentCard"><span class="nav-icon">ⓘ</span><span>درباره آتنا</span></a>
-      <a class="nav-item" href="#qualityConsentCard"><span class="nav-icon">؟</span><span>راهنما و حریم خصوصی</span></a>
+      <a class="nav-item" href="#aboutAthena"><span class="nav-icon">ⓘ</span><span>درباره آتنا</span></a>
+      <a class="nav-item" href="#helpAthena"><span class="nav-icon">؟</span><span>راهنما</span></a>
     </nav>
     <details class="side-drawer">
       <summary>حساب و امنیت <span>⌄</span></summary>
@@ -50,6 +50,19 @@
         <div class="quality-actions" id="qualityConsentActions"><button id="grantQualityConsent" type="button">موافقم؛ بررسی انسانی برای کنترل کیفیت مجاز است</button><button id="denyQualityConsent" class="quality-deny" type="button">موافق نیستم؛ بدون بررسی انسانی ادامه می‌دهم</button></div>
         <button id="withdrawQualityConsent" class="quality-withdraw account-hidden" type="button">پس گرفتن رضایت قبلی</button>
         <p class="account-note">انتخاب «موافق نیستم» مانع استفاده از آتنا نمی‌شود. می‌توانی بعداً تصمیمت را تغییر بدهی یا رضایتت را پس بگیری.</p>
+      </section>
+    </details>
+    <details class="side-drawer info-drawer">
+      <summary>درباره و راهنمای آتنا <span>⌄</span></summary>
+      <section class="account-card" id="aboutAthena">
+        <h3>درباره ATHENA</h3>
+        <p>آتنا دستیار هوشمند شخصی توست؛ برای گفت‌وگو، کمک در تحلیل و انجام کارها با رعایت مجوزها و محدودیت‌های امنیتی طراحی شده است.</p>
+        <p>آتنا باید شفاف باشد: اگر مطمئن نیست، باید عدم‌قطعیت را بیان کند؛ اگر اشتباه کرد، مسئولیت اصلاح را بپذیرد.</p>
+      </section>
+      <section class="quality-card" id="helpAthena">
+        <h3>راهنمای استفاده</h3>
+        <p>پیامت را در کادر پایین بنویس و دکمه ارسال را بزن. برای افزودن عکس، فایل یا صدا از دکمه پیوست یا منوی «ابزارها» استفاده کن. برای گفتار، دکمه میکروفون را بزن و در صورت درخواست مرورگر، اجازه میکروفون را بررسی کن.</p>
+        <p>برای تنظیمات حساب و انتخاب‌های حریم خصوصی از پنل‌های جداگانهٔ همین نوار کناری استفاده کن.</p>
       </section>
     </details>
   <div class="sidebar-bottom">
