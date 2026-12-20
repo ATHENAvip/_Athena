@@ -198,14 +198,15 @@ const accountPasswordStep=document.getElementById("accountPasswordStep");
 const accountEmailInput=document.getElementById("accountEmail");
 // حذف نویسه‌های نامرئی جهت‌دهی متن که ممکن است هنگام کپی ایمیل فارسی وارد شوند.
 function normalizeAccountEmail(value){
- return String(value||"").replace(/[\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]/g,"").trim();
+ // حذف فاصله‌ها، نویسه‌های کنترلی و قالب‌بندی نامرئی که هنگام کپی متن فارسی وارد می‌شوند.
+ return String(value||"").replace(/[\u0000-\u0020\u007F-\u009F\u00A0\u2000-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g,"");
 }
 accountEmailInput.addEventListener("input",()=>{
  const normalized=normalizeAccountEmail(accountEmailInput.value);
  if(accountEmailInput.value!==normalized){
   const position=accountEmailInput.selectionStart;
   accountEmailInput.value=normalized;
-  if(position!==null)accountEmailInput.setSelectionRange(Math.max(0,position),Math.max(0,position));
+  if(position!==null)accountEmailInput.setSelectionRange(Math.min(position,normalized.length),Math.min(position,normalized.length));
  }
 });
 const accountPasswordInput=document.getElementById("accountPassword");
