@@ -87,6 +87,14 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 .account-action{width:100%;margin-top:9px;min-height:43px}
 .account-note{font-size:11px!important;color:#83a891!important}
 .account-hidden{display:none!important}
+.quality-card{width:100%;margin:0 0 20px;padding:17px;border:1px solid #8a7130;border-radius:17px;background:linear-gradient(145deg,#211b0b,#0b120b);box-shadow:0 10px 28px #0005}
+.quality-card h3{margin:0 0 8px;color:#f2d27b;font-size:16px}
+.quality-card p{margin:7px 0;color:#d4c9a7;font-size:12px;line-height:2}
+.quality-status{padding:9px 11px;margin:10px 0;border-radius:10px;background:#171b10;border:1px solid #62552b;color:#f6e8bd;font-size:12px;line-height:1.9}
+.quality-actions{display:flex;gap:8px;flex-wrap:wrap}
+.quality-actions button{flex:1 1 160px;min-height:42px}
+.quality-actions .quality-deny{background:#28352d;color:#e4f2e8;border:1px solid #42644e;box-shadow:none}
+.quality-withdraw{background:#473329;color:#ffe1c8;box-shadow:none}
 
 </style>
 <link rel="stylesheet" href="./athena-theme.css?v=2">
@@ -114,6 +122,17 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 <button id="setPasswordButton" class="account-action" type="button">ثبت رمز عبور برای حساب</button>
 <p class="account-note">رمز عبور فقط به سوپابیس ارسال می‌شود و در حافظه گفتگو یا پایگاه داده آتنا ذخیره نخواهد شد.</p>
 </div>
+</section>
+<section class="quality-card" id="qualityConsentCard" aria-live="polite">
+<h3>🔎 شفافیت و کنترل کیفیت مکالمات</h3>
+<p>برای کنترل کیفیت، ممکن است متن مکالمات این حساب توسط مدیر مجاز ATHENA به‌صورت انسانی بررسی شود. این بررسی فقط برای ارزیابی و بهبود کیفیت است؛ دسترسی باید محدود و ثبت‌شده باشد. لطفاً رمزها، کلیدهای دسترسی و اطلاعات بسیار حساس را در گفتگو ارسال نکن.</p>
+<div class="quality-status" id="qualityConsentStatus">در حال بررسی انتخاب حریم خصوصی...</div>
+<div class="quality-actions" id="qualityConsentActions">
+<button id="grantQualityConsent" type="button">موافقم؛ بررسی انسانی برای کنترل کیفیت مجاز است</button>
+<button id="denyQualityConsent" class="quality-deny" type="button">موافق نیستم؛ بدون بررسی انسانی ادامه می‌دهم</button>
+</div>
+<button id="withdrawQualityConsent" class="quality-withdraw account-hidden" type="button">پس گرفتن رضایت قبلی</button>
+<p class="account-note">انتخاب «موافق نیستم» مانع استفاده از آتنا نمی‌شود. می‌توانی بعداً تصمیمت را تغییر بدهی یا رضایتت را پس بگیری.</p>
 </section>
 <section id="chat" aria-live="polite"></section>
 <form id="messageForm" class="composer">
@@ -182,6 +201,79 @@ const accountPasswordConfirm=document.getElementById("accountPasswordConfirm");
 const linkEmailButton=document.getElementById("linkEmailButton");
 const setPasswordButton=document.getElementById("setPasswordButton");
 let accountBusy=false;
+
+const QUALITY_NOTICE_VERSION="2026-12-20-v1";
+const QUALITY_NOTICE_TEXT="ممکن است متن مکالمات این حساب توسط مدیر مجاز ATHENA به‌صورت انسانی بررسی شود. هدف صرفاً کنترل و بهبود کیفیت است. دسترسی باید محدود و ثبت‌شده باشد. موافقت داوطلبانه است؛ مخالفت مانع استفاده از آتنا نمی‌شود و رضایت در هر زمان قابل پس‌گرفتن است.";
+const qualityConsentStatus=document.getElementById("qualityConsentStatus");
+const qualityConsentActions=document.getElementById("qualityConsentActions");
+const grantQualityConsent=document.getElementById("grantQualityConsent");
+const denyQualityConsent=document.getElementById("denyQualityConsent");
+const withdrawQualityConsent=document.getElementById("withdrawQualityConsent");
+let qualityConsentBusy=false;
+let qualityConsentDecision=null;
+let qualityConsentResolved=false;
+
+function setQualityConsentStatus(message){
+ qualityConsentStatus.textContent=message;
+}
+async function loadQualityConsent(user){
+ if(!user?.id)throw new Error("برای بررسی انتخاب حریم خصوصی، شناسه کاربر معتبر نیست.");
+ const {data,error}=await supabaseClient
+  .from("athena_quality_review_consents")
+  .select("decision,notice_version,created_at")
+  .eq("user_id",user.id)
+  .order("created_at",{ascending:false})
+  .order("id",{ascending:false})
+  .limit(1);
+ if(error)throw error;
+ const latest=data?.[0]||null;
+ qualityConsentDecision=latest?.decision||null;
+ qualityConsentResolved=Boolean(latest&&latest.notice_version===QUALITY_NOTICE_VERSION&&["granted","denied","withdrawn"].includes(latest.decision));
+ if(!latest){
+  setQualityConsentStatus("پیش از ادامه، اطلاعیه را بخوان و یکی از دو انتخاب را ثبت کن. هر دو انتخاب امکان استفاده از آتنا را حفظ می‌کنند.");
+ }else if(latest.notice_version!==QUALITY_NOTICE_VERSION){
+  setQualityConsentStatus("اطلاعیه حریم خصوصی به‌روزرسانی شده است؛ لطفاً انتخاب خود را دوباره ثبت کن.");
+ }else if(latest.decision==="granted"){
+  setQualityConsentStatus("رضایت ثبت شده است. این انتخاب فقط مجوز بررسی انسانی برای کنترل کیفیت است و هر زمان می‌توانی آن را پس بگیری.");
+ }else{
+  setQualityConsentStatus(latest.decision==="withdrawn"
+   ?"رضایت قبلی پس گرفته شده است؛ مکالمات این حساب نباید وارد بررسی انسانی جدید شوند."
+   :"موافقتی برای بررسی انسانی ثبت نشده است؛ می‌توانی عادی از آتنا استفاده کنی.");
+ }
+ qualityConsentActions.classList.toggle("account-hidden",qualityConsentResolved);
+ withdrawQualityConsent.classList.toggle("account-hidden",!qualityConsentResolved||latest?.decision!=="granted");
+ return qualityConsentResolved;
+}
+async function saveQualityConsent(decision){
+ if(qualityConsentBusy)return;
+ if(!session?.user?.id)throw new Error("نشست کاربری آماده نیست.");
+ qualityConsentBusy=true;
+ grantQualityConsent.disabled=true;denyQualityConsent.disabled=true;withdrawQualityConsent.disabled=true;
+ try{
+  const {error}=await supabaseClient.from("athena_quality_review_consents").insert({
+   user_id:session.user.id,
+   decision,
+   notice_version:QUALITY_NOTICE_VERSION,
+   notice_text:QUALITY_NOTICE_TEXT
+  });
+  if(error)throw error;
+  await loadQualityConsent(session.user);
+  if(ready)sendButton.disabled=false;
+  voiceStatus.textContent=decision==="granted"
+   ?"انتخابت ثبت شد. رضایت فقط برای کنترل کیفیت است و قابل پس‌گرفتن خواهد بود."
+   :decision==="withdrawn"
+    ?"پس‌گرفتن رضایت ثبت شد؛ بررسی انسانی جدید برای این حساب مجاز نیست."
+    :"عدم موافقت ثبت شد؛ می‌توانی بدون بررسی انسانی از آتنا استفاده کنی.";
+ }catch(error){
+  setQualityConsentStatus("ثبت انتخاب انجام نشد: "+(error.message||"خطای نامشخص"));
+ }finally{
+  qualityConsentBusy=false;
+  grantQualityConsent.disabled=false;denyQualityConsent.disabled=false;withdrawQualityConsent.disabled=false;
+ }
+}
+grantQualityConsent.addEventListener("click",()=>saveQualityConsent("granted"));
+denyQualityConsent.addEventListener("click",()=>saveQualityConsent("denied"));
+withdrawQualityConsent.addEventListener("click",()=>saveQualityConsent("withdrawn"));
 
 function accountMessage(message){
  accountStatus.textContent=message;
@@ -451,6 +543,7 @@ async function initializeAthena(){
  try{
   session=await getValidSession();
   renderAccountState(session.user);
+  await loadQualityConsent(session.user);
   const {data:stored,error:memoryError}=await supabaseClient
    .from("athena_memory")
    .select("role,content")
@@ -465,7 +558,7 @@ async function initializeAthena(){
  }catch(error){
   addMessage("راه‌اندازی آتنا انجام نشد. متن خطا: "+(error.message||"خطای نامشخص"),"athena");
  }finally{
-  sendButton.disabled=!ready;
+  sendButton.disabled=!ready||!qualityConsentResolved;
   sendButton.textContent="ارسال";
   input.focus();
  }
@@ -474,6 +567,7 @@ async function initializeAthena(){
 form.addEventListener("submit",async(e)=>{
  e.preventDefault();
  const value=input.value.trim();
+ if(!qualityConsentResolved){voiceStatus.textContent="برای ادامه، اطلاعیه بررسی مکالمات را بخوان و موافقت یا عدم موافقت را ثبت کن.";return;}
  if((!value&&!selectedFiles.length)||sendButton.disabled||!ready)return;
  welcome.style.display="none";
  const filesToSend=[...selectedFiles];
