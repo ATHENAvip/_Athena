@@ -292,3 +292,11 @@ form.composer{padding:10px 14px 8px;border-radius:38px;box-shadow:0 14px 42px rg
 .sidebar-bottom{margin-top:auto;flex:none}
 .side-drawer{flex:none}
 @media(max-width:600px){.topbar{flex-direction:row-reverse;justify-content:center}.sidebar{gap:6px}.side-drawer{grid-column:2;grid-row:auto}}
+
+/* Interaction affordances and final responsive refinements */
+.profile-mark{padding:0;cursor:pointer;background:rgba(0,20,9,.55)}
+.profile-mark:focus-visible{outline:2px solid #3dffad;outline-offset:4px}
+.side-drawer[open]{box-shadow:0 0 17px rgba(0,255,128,.1)}
+.side-drawer summary:hover{color:#effff5;background:rgba(0,255,128,.06)}
+@media(min-width:601px){.sidebar{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,255,128,.24) transparent}.side-drawer{width:100%}.side-drawer summary{font-size:13px}.topbar{flex-direction:row-reverse;justify-content:flex-start}.topbar-status{flex:0 1 615px}.profile-mark{margin-inline-start:auto}}
+@media(max-width:600px){.profile-mark{margin:0}.side-drawer{width:auto}.side-drawer[open]{grid-column:1/-1}.side-drawer[open] .account-card,.side-drawer[open] .quality-card{max-height:48svh}.sidebar-bottom{display:none}}
