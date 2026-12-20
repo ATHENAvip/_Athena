@@ -59,7 +59,7 @@
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-status"><span class="online-dot"></span><strong>ATHENA VIP</strong><span class="topbar-divider"></span><span class="topbar-message">همیشه کنار تو هستم... <b>♥</b></span></div>
-      <div class="profile-mark" aria-label="حساب کاربری"><span></span></div>
+      <button class="profile-mark" type="button" aria-label="باز کردن حساب و امنیت" id="profileMenuButton"><span></span></button>
     </header>
     <main class="chat-stage">
       <div class="hero-visual" aria-hidden="true"><img src="./athena-avatar.jpg" alt=""></div>
@@ -563,6 +563,22 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
    .catch(error => console.error("ATHENA service worker registration failed:", error));
  });
 }
+</script>
+
+<script>
+(()=>{
+ const profile=document.getElementById('profileMenuButton');
+ const account=document.querySelector('.side-drawer');
+ if(profile&&account){profile.addEventListener('click',()=>{account.open=true;account.scrollIntoView({behavior:'smooth',block:'nearest'});});}
+ document.querySelectorAll('.side-nav a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+   const target=document.querySelector(link.getAttribute('href'));
+   if(target){const drawer=target.closest('details');if(drawer)drawer.open=true;}
+   document.querySelectorAll('.side-nav .nav-item').forEach(item=>item.classList.remove('active'));
+   link.classList.add('active');
+  });
+ });
+})();
 </script>
 </body>
 </html>
