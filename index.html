@@ -125,7 +125,7 @@ form.composer #voiceStatus{width:100%;min-height:18px;margin:0;padding:0 5px;col
 </section>
 <section class="quality-card" id="qualityConsentCard" aria-live="polite">
 <h3>🔎 شفافیت و کنترل کیفیت مکالمات</h3>
-<p>برای کنترل کیفیت، ممکن است متن مکالمات این حساب توسط مدیر مجاز ATHENA به‌صورت انسانی بررسی شود. این بررسی فقط برای ارزیابی و بهبود کیفیت است؛ دسترسی باید محدود و ثبت‌شده باشد. لطفاً رمزها، کلیدهای دسترسی و اطلاعات بسیار حساس را در گفتگو ارسال نکن.</p>
+<p>برای کنترل کیفیت، ممکن است متن مکالمات این حساب توسط مدیر مجاز ATHENA به‌صورت انسانی بررسی شود. این قابلیت بازبینی انسانی هنوز فعال نشده است؛ تا پیش از راه‌اندازی پنل امن، بررسی انسانی از طریق این قابلیت انجام نمی‌شود. در صورت فعال‌سازی، هدف فقط ارزیابی و بهبود کیفیت خواهد بود. پس گرفتن رضایت، بررسی‌های آینده را متوقف می‌کند و بررسی‌های انجام‌شده در گذشته را به‌طور خودکار بازنمی‌گرداند. لطفاً رمزها، کلیدهای دسترسی و اطلاعات بسیار حساس را در گفتگو ارسال نکن.</p>
 <div class="quality-status" id="qualityConsentStatus">در حال بررسی انتخاب حریم خصوصی...</div>
 <div class="quality-actions" id="qualityConsentActions">
 <button id="grantQualityConsent" type="button">موافقم؛ بررسی انسانی برای کنترل کیفیت مجاز است</button>
@@ -203,7 +203,7 @@ const setPasswordButton=document.getElementById("setPasswordButton");
 let accountBusy=false;
 
 const QUALITY_NOTICE_VERSION="2026-12-20-v1";
-const QUALITY_NOTICE_TEXT="ممکن است متن مکالمات این حساب توسط مدیر مجاز ATHENA به‌صورت انسانی بررسی شود. هدف صرفاً کنترل و بهبود کیفیت است. دسترسی باید محدود و ثبت‌شده باشد. موافقت داوطلبانه است؛ مخالفت مانع استفاده از آتنا نمی‌شود و رضایت در هر زمان قابل پس‌گرفتن است.";
+const QUALITY_NOTICE_TEXT="ممکن است پس از فعال‌سازی پنل امن، متن مکالمات این حساب توسط مدیر مجاز ATHENA برای کنترل کیفیت بررسی شود. این قابلیت در حال حاضر فعال نیست. موافقت داوطلبانه است؛ مخالفت مانع استفاده از آتنا نمی‌شود. پس گرفتن رضایت بررسی‌های آینده را متوقف می‌کند، اما بررسی‌های گذشته را خودکار برنمی‌گرداند.";
 const qualityConsentStatus=document.getElementById("qualityConsentStatus");
 const qualityConsentActions=document.getElementById("qualityConsentActions");
 const grantQualityConsent=document.getElementById("grantQualityConsent");
