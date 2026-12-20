@@ -44,4 +44,11 @@ Both tables have RLS enabled. Authenticated users can read only rows whose owner
 6. Add a read-only dashboard/report view for the owner.
 
 ## Current status
-The database foundation is deployed and verified. The autonomous worker and recurring schedule are not yet active. No production code is automatically modified by this foundation.
+- Database foundation is deployed and verified.
+- The authenticated `athena-evolution` Edge Function is deployed (JWT verification enabled). It performs a bounded review of the signed-in user's recent ATHENA conversation memory and stores findings/proposals under that same user ID.
+- The web app includes an owner-triggered `🧬 خودارزیابی` control that invokes the function.
+- Proposals are recorded as pending and require owner approval; the worker does not change production code.
+- Recurring scheduling is not active yet. The database currently contains more than one anonymous user identity, so a scheduled owner scope must not be guessed or hardcoded. First confirm which account is the intended owner and validate one successful authenticated cycle.
+- Runtime invocation has not yet been verified from a signed-in browser session. Required server secrets (`SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY`) must be present in the Edge Function environment.
+
+No production code is automatically modified by this foundation.
