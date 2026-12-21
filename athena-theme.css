@@ -787,3 +787,14 @@ button:focus-visible{outline-color:#80efb4}
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.98) 0%,rgba(0,0,0,.94) 78%,rgba(0,0,0,.72) 100%)!important;
  }
 }
+
+
+/* ATHENA install bridge v1 */
+.install-app-button{
+ width:100%;
+ font:inherit;
+ text-align:right;
+ cursor:pointer;
+}
+.install-app-button:disabled{opacity:.72;cursor:default}
+.install-app-button .nav-icon{font-weight:700}
