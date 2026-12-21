@@ -665,3 +665,28 @@ button:focus-visible{outline-color:#80efb4}
  color:#edfff5;
  text-shadow:0 1px 12px rgba(0,0,0,.72);
 }
+
+
+/* HARD OVERRIDE: assistant reply must be plain text, never a card */
+#chat > .message.athena,
+#chat .message.athena,
+.chat-stage #chat .athena.message,
+.message.athena{
+ display:block!important;
+ background:none!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ border:0!important;
+ border-top:0!important;
+ border-right:0!important;
+ border-bottom:0!important;
+ border-left:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ filter:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ border-radius:0!important;
+ padding:12px 0!important;
+ margin-inline:0!important;
+}
