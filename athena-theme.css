@@ -751,3 +751,20 @@ button:focus-visible{outline-color:#80efb4}
  #chat > .message.athena,
  #chat > .message:not(.user){border-bottom-left-radius:5px!important}
 }
+
+/* ATHENA hero clarity v17 — restore portrait detail without changing source image */
+.hero-visual{opacity:.88!important}
+.hero-visual img{
+ opacity:1!important;
+ filter:contrast(1.13) saturate(1.10) brightness(1.02)!important;
+ image-rendering:auto!important;
+ transform:translateZ(0);
+}
+@media(max-width:600px){
+ .hero-visual{opacity:.57!important}
+ .hero-visual img{
+  filter:contrast(1.14) saturate(1.11) brightness(.98)!important;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.88) 58%,rgba(0,0,0,.42) 100%)!important;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.88) 58%,rgba(0,0,0,.42) 100%)!important;
+ }
+}
