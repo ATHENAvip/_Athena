@@ -653,40 +653,30 @@ button:focus-visible{outline-color:#80efb4}
 }
 
 
-/* ATHENA replies: remove the enclosing chat card, retain readable text */
+/* ATHENA glass message surfaces — both speakers, very subtle */
+.message.user,
 .message.athena{
- background:transparent!important;
- border:0!important;
- border-radius:0!important;
- box-shadow:none!important;
- backdrop-filter:none!important;
- -webkit-backdrop-filter:none!important;
- padding:12px 5px!important;
- color:#edfff5;
- text-shadow:0 1px 12px rgba(0,0,0,.72);
-}
-
-
-/* HARD OVERRIDE: assistant reply must be plain text, never a card */
-#chat > .message.athena,
-#chat .message.athena,
-.chat-stage #chat .athena.message,
-.message.athena{
- display:block!important;
- background:none!important;
- background-color:transparent!important;
+ background:rgba(9,25,16,.20)!important;
  background-image:none!important;
- border:0!important;
- border-top:0!important;
- border-right:0!important;
- border-bottom:0!important;
- border-left:0!important;
- outline:0!important;
- box-shadow:none!important;
- filter:none!important;
- backdrop-filter:none!important;
- -webkit-backdrop-filter:none!important;
- border-radius:0!important;
- padding:12px 0!important;
- margin-inline:0!important;
+ border:1px solid rgba(165,235,194,.105)!important;
+ border-radius:16px!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.035)!important;
+ backdrop-filter:blur(16px) saturate(115%)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(115%)!important;
+ color:#edf8f1!important;
+ text-shadow:0 1px 9px rgba(0,0,0,.48);
+ padding:13px 17px!important;
+}
+.message.user{
+ border-color:rgba(125,220,164,.12)!important;
+ border-bottom-right-radius:5px!important;
+}
+.message.athena{
+ border-color:rgba(125,220,164,.09)!important;
+ border-bottom-left-radius:5px!important;
+}
+@media(max-width:600px){
+ .message.user,.message.athena{padding:10px 12px!important;border-radius:13px!important}
+ .message.user{border-bottom-right-radius:5px!important}
+ .message.athena{border-bottom-left-radius:5px!important}
 }
