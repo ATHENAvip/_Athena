@@ -607,3 +607,47 @@ button:focus-visible{outline-color:#80efb4}
  #voiceStatus{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.nav-item,.nav-new-chat,.composer-toolbar button{transition:none!important}}
+
+
+/* ATHENA portrait emphasis — bring the chosen avatar forward without altering it */
+.hero-visual{
+ width:min(59%,760px);
+ opacity:1;
+ z-index:0;
+}
+.hero-visual img{
+ object-position:50% 12%;
+ filter:contrast(1.07) saturate(1.12) brightness(1.08);
+ mask-image:linear-gradient(90deg,#000 66%,rgba(0,0,0,.92) 80%,transparent 100%);
+ -webkit-mask-image:linear-gradient(90deg,#000 66%,rgba(0,0,0,.92) 80%,transparent 100%);
+}
+.hero-glow{
+ width:390px;height:390px;
+ border-color:rgba(82,240,162,.18);
+ box-shadow:0 0 0 16px rgba(82,240,162,.025),0 0 72px rgba(25,217,130,.14);
+}
+.welcome{position:relative;z-index:1;width:min(47%,590px)}
+@media(max-width:1100px) and (min-width:851px){
+ .hero-visual{width:55%;opacity:.96}
+ .welcome{width:51%}
+}
+@media(max-width:850px) and (min-width:601px){
+ .hero-visual{width:54%;opacity:.82}
+ .hero-visual img{
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.98) 58%,rgba(0,0,0,.78) 82%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.98) 58%,rgba(0,0,0,.78) 82%,transparent 100%);
+ }
+ .welcome{width:61%}
+}
+@media(max-width:600px){
+ .hero-visual{
+  top:112px;bottom:104px;left:0;width:91%;opacity:.48;
+ }
+ .hero-visual img{
+  object-position:50% 10%;
+  filter:contrast(1.08) saturate(1.13) brightness(1.08);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.78) 55%,rgba(0,0,0,.24) 100%);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.78) 55%,rgba(0,0,0,.24) 100%);
+ }
+ .hero-glow{left:5%;top:8%;width:260px;height:260px;opacity:.72}
+}
