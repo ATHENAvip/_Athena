@@ -798,3 +798,28 @@ button:focus-visible{outline-color:#80efb4}
 }
 .install-app-button:disabled{opacity:.72;cursor:default}
 .install-app-button .nav-icon{font-weight:700}
+
+
+/* ATHENA hero clarity v19 — improve background presentation only; keep source image untouched */
+.hero-visual{
+ opacity:1!important;
+}
+.hero-visual img{
+ opacity:1!important;
+ object-fit:cover!important;
+ object-position:50% 12%!important;
+ filter:contrast(1.09) saturate(1.06) brightness(1.04)!important;
+ image-rendering:auto!important;
+ backface-visibility:hidden;
+ mask-image:linear-gradient(90deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.99) 86%,rgba(0,0,0,.84) 100%)!important;
+ -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.99) 86%,rgba(0,0,0,.84) 100%)!important;
+}
+@media(max-width:600px){
+ .hero-visual{opacity:.88!important}
+ .hero-visual img{
+  object-position:50% 11%!important;
+  filter:contrast(1.10) saturate(1.05) brightness(1.03)!important;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.99) 0%,rgba(0,0,0,.96) 82%,rgba(0,0,0,.76) 100%)!important;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.99) 0%,rgba(0,0,0,.96) 82%,rgba(0,0,0,.76) 100%)!important;
+ }
+}
