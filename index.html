@@ -25,6 +25,7 @@
       <div class="brand-subtitle">Your Personal AI Assistant</div>
     </div>
     <nav class="side-nav" aria-label="بخش‌های آتنا">
+      <button id="newChatButton" class="nav-new-chat" type="button"><span aria-hidden="true">＋</span><span>گفت‌وگوی جدید</span></button>
       <a class="nav-item active" href="#chat"><span class="nav-icon">⌂</span><span>خانه</span></a>
       <a class="nav-item" href="#chat"><span class="nav-icon">◈</span><span>حافظه من</span></a>
       <a class="nav-item" href="#accountCard"><span class="nav-icon">⚙</span><span>تنظیمات و حساب</span></a>
@@ -138,6 +139,8 @@ if(SpeechRecognition){
  recognition.onend=()=>{micButton.classList.remove("active");if(voiceStatus.textContent==="دارم گوش می‌دهم... صحبت کن.")voiceStatus.textContent="شنیدن صدا پایان یافت.";};
 }else{micButton.disabled=true;micButton.title="مرورگر از تشخیص گفتار پشتیبانی نمی‌کند";voiceStatus.textContent="تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از مرورگر کروم استفاده کن.";}
 let ready=false;
+const ATHENA_CONVERSATION_KEY="athena_active_conversation_v1";
+let activeConversationId=null;
 
 const accountStatus=document.getElementById("accountStatus");
 const accountEmailStep=document.getElementById("accountEmailStep");
@@ -498,17 +501,42 @@ async function getValidSession(){
  return current;
 }
 
+document.getElementById("newChatButton").addEventListener("click",()=>{
+ if(!ready)return;
+ activeConversationId=crypto.randomUUID();
+ localStorage.setItem(ATHENA_CONVERSATION_KEY,activeConversationId);
+ chat.replaceChildren();
+ welcome.style.display="";
+ input.value="";
+ selectedFiles=[];
+ renderAttachments();
+ voiceStatus.textContent="گفت‌وگوی تازه آماده است؛ مکالمه‌های قبلی دست‌نخورده باقی مانده‌اند.";
+ input.focus();
+ document.querySelectorAll(".side-nav .nav-item").forEach(item=>item.classList.remove("active"));
+});
+ 
 async function initializeAthena(){
  sendButton.disabled=true;
  sendButton.textContent="در حال آماده‌سازی...";
  try{
   session=await getValidSession();
   renderAccountState(session.user);
+  activeConversationId=localStorage.getItem(ATHENA_CONVERSATION_KEY);
+  if(!activeConversationId){
+   const {data:latestConversation,error:conversationError}=await supabaseClient
+    .from("athena_memory").select("conversation_id")
+    .eq("user_id",session.user.id).not("conversation_id","is",null)
+    .order("created_at",{ascending:false}).order("id",{ascending:false}).limit(1);
+   if(conversationError)throw conversationError;
+   activeConversationId=latestConversation?.[0]?.conversation_id||crypto.randomUUID();
+   localStorage.setItem(ATHENA_CONVERSATION_KEY,activeConversationId);
+  }
   await loadQualityConsent(session.user);
   const {data:stored,error:memoryError}=await supabaseClient
    .from("athena_memory")
    .select("role,content")
    .eq("user_id",session.user.id)
+   .eq("conversation_id",activeConversationId)
    .order("created_at",{ascending:false})
    .order("id",{ascending:false})
    .limit(100);
@@ -547,7 +575,7 @@ form.addEventListener("submit",async(e)=>{
    if(uploadError)throw new Error("بارگذاری فایل "+file.name+" ناموفق بود: "+uploadError.message);
    attachments.push({path,name:file.name,mimeType:file.type||"application/octet-stream"});
   }
-  const {data,error}=await supabaseClient.functions.invoke("athena-chat",{body:{message:value||"لطفاً فایل پیوست‌شده را بررسی کن.",attachments,synthesizeSpeech:voiceEnabled}});
+  const {data,error}=await supabaseClient.functions.invoke("athena-chat",{body:{message:value||"لطفاً فایل پیوست‌شده را بررسی کن.",attachments,synthesizeSpeech:voiceEnabled,conversationId:activeConversationId}});
   if(error){
    let message=error.message||"ارتباط با آتنا برقرار نشد.";
    try{const detail=await error.context.json();if(detail?.error)message=detail.error;}catch{}
