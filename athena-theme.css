@@ -353,3 +353,17 @@ form.composer{padding:10px 14px 8px;border-radius:38px;box-shadow:0 14px 42px rg
  .sidebar > .info-drawer{grid-area:info;width:100%;max-width:none;margin:0}
  .info-drawer[open] .account-card,.info-drawer[open] .quality-card{max-height:42svh;overflow:auto}
 }
+
+
+/* New conversation action */
+.nav-new-chat{
+ width:calc(100% - 8px); margin:0 4px 12px; min-height:46px; display:flex;
+ align-items:center; justify-content:center; gap:10px; border:1px solid rgba(75,255,158,.42);
+ border-radius:14px; color:#d9ffe9; background:linear-gradient(135deg,rgba(18,92,55,.42),rgba(4,28,18,.72));
+ box-shadow:inset 0 0 18px rgba(49,255,137,.07),0 0 16px rgba(49,255,137,.08);
+ font:inherit; font-weight:700; cursor:pointer; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.nav-new-chat span:first-child{font-size:23px;line-height:1;color:#62ffa6;text-shadow:0 0 12px rgba(98,255,166,.7)}
+.nav-new-chat:hover{border-color:rgba(98,255,166,.85);box-shadow:inset 0 0 22px rgba(49,255,137,.12),0 0 20px rgba(49,255,137,.16);transform:translateY(-1px)}
+.nav-new-chat:focus-visible{outline:2px solid #62ffa6;outline-offset:3px}
+.nav-new-chat:disabled{opacity:.5;cursor:not-allowed}
