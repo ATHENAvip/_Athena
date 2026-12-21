@@ -31,6 +31,7 @@
       <a class="nav-item" href="#accountCard"><span class="nav-icon">⚙</span><span>تنظیمات و حساب</span></a>
       <a class="nav-item" href="#aboutAthena"><span class="nav-icon">ⓘ</span><span>درباره آتنا</span></a>
       <a class="nav-item" href="#helpAthena"><span class="nav-icon">؟</span><span>راهنما</span></a>
+      <button id="installAppButton" class="nav-item install-app-button" type="button"><span class="nav-icon">⇩</span><span>نصب آتنا روی دستگاه</span></button>
     </nav>
     <details class="side-drawer">
       <summary>حساب و امنیت <span>⌄</span></summary>
@@ -625,6 +626,43 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   document.addEventListener('pointerdown',event=>{if(tools.open&&!tools.contains(event.target))tools.open=false;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&tools.open){tools.open=false;tools.querySelector('summary')?.focus();}});
  }
+})();
+</script>
+
+<script>
+(()=>{
+ const button=document.getElementById("installAppButton");
+ if(!button)return;
+ let installPrompt=null;
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+ const isInstalled=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ if(isInstalled){button.innerHTML='<span class="nav-icon">✓</span><span>آتنا نصب شده است</span>';button.disabled=true;button.setAttribute("aria-label","آتنا روی دستگاه نصب شده است");}
+ window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  installPrompt=event;
+  button.dataset.installReady="true";
+ });
+ window.addEventListener("appinstalled",()=>{
+  installPrompt=null;
+  button.innerHTML='<span class="nav-icon">✓</span><span>آتنا نصب شد</span>';
+  button.disabled=true;
+ });
+ button.addEventListener("click",async()=>{
+  if(isInstalled)return;
+  if(installPrompt){
+   installPrompt.prompt();
+   const choice=await installPrompt.userChoice;
+   if(choice?.outcome==="accepted"){
+    button.innerHTML='<span class="nav-icon">✓</span><span>در حال نصب آتنا...</span>';
+   }
+   installPrompt=null;
+   return;
+  }
+  const help=isIOS
+   ?"برای نصب آتنا در آیفون: دکمهٔ «اشتراک‌گذاری» مرورگر را بزن و «افزودن به صفحهٔ اصلی» را انتخاب کن."
+   :"برای نصب آتنا: منوی مرورگر را باز کن و گزینهٔ «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را انتخاب کن. اگر این گزینه را نمی‌بینی، صفحه را در مرورگر اصلی Chrome باز کن.";
+  window.alert(help);
+ });
 })();
 </script>
 </body>
