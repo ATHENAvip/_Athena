@@ -710,3 +710,44 @@ button:focus-visible{outline-color:#80efb4}
  #chat .message.user{border-bottom-right-radius:5px!important}
  #chat .message.athena{border-bottom-left-radius:5px!important}
 }
+
+/* ATHENA glass refinement v16 — consistent bubbles and calmer portrait */
+#chat > .message{
+ position:relative!important;
+ background:linear-gradient(145deg,rgba(13,35,23,.34),rgba(4,18,11,.27))!important;
+ background-color:rgba(7,25,15,.30)!important;
+ background-image:linear-gradient(145deg,rgba(13,35,23,.34),rgba(4,18,11,.27))!important;
+ border:1px solid rgba(184,235,202,.20)!important;
+ border-top-color:rgba(225,255,235,.25)!important;
+ border-radius:17px!important;
+ box-shadow:0 6px 20px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.07)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(118%)!important;
+ backdrop-filter:blur(18px) saturate(118%)!important;
+ color:#f0fff6!important;
+ text-shadow:0 1px 7px rgba(0,0,0,.48)!important;
+}
+#chat > .message.user{
+ border-color:rgba(170,225,190,.19)!important;
+ border-bottom-right-radius:5px!important;
+}
+#chat > .message.athena,
+#chat > .message:not(.user){
+ border-color:rgba(89,225,151,.21)!important;
+ border-bottom-left-radius:5px!important;
+}
+.hero-visual{opacity:.66!important}
+.hero-visual img{
+ filter:contrast(1.035) saturate(1.04) brightness(.94)!important;
+}
+@media(max-width:600px){
+ .hero-visual{opacity:.29!important}
+ .hero-visual img{
+  filter:contrast(1.025) saturate(1.02) brightness(.88)!important;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.58) 52%,rgba(0,0,0,.12) 100%)!important;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.58) 52%,rgba(0,0,0,.12) 100%)!important;
+ }
+ #chat > .message{padding:10px 12px!important;border-radius:14px!important}
+ #chat > .message.user{border-bottom-right-radius:5px!important}
+ #chat > .message.athena,
+ #chat > .message:not(.user){border-bottom-left-radius:5px!important}
+}
