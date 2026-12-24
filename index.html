@@ -537,7 +537,7 @@ async function refreshConfirmedEmailSession(currentSession){
  if(!user||user.id!==expectedUserId){
   throw new Error("شناسه حساب پس از بازگشت از تأیید ایمیل تغییر کرده است؛ برای محافظت از حافظه، ادامه متوقف شد.");
  }
- if(user.email_confirmed_at&&user.is_anonymous){
+ if(user.email_confirmed_at&&currentSession.user?.is_anonymous){
   try{
    const {data:refreshData,error:refreshError}=await supabaseClient.auth.refreshSession();
    if(refreshError)throw refreshError;
