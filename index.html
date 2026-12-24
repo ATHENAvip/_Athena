@@ -528,11 +528,45 @@ document.getElementById("newChatButton").addEventListener("click",()=>{
  document.querySelectorAll(".side-nav .nav-item").forEach(item=>item.classList.remove("active"));
 });
  
+async function refreshConfirmedEmailSession(currentSession){
+ const expectedUserId=currentSession?.user?.id;
+ if(!expectedUserId)throw new Error("شناسه حساب برای بررسی تأیید ایمیل موجود نیست.");
+ const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+ if(userError)throw userError;
+ const user=userData?.user;
+ if(!user||user.id!==expectedUserId){
+  throw new Error("شناسه حساب پس از بازگشت از تأیید ایمیل تغییر کرده است؛ برای محافظت از حافظه، ادامه متوقف شد.");
+ }
+ if(user.email_confirmed_at&&user.is_anonymous){
+  try{
+   const {data:refreshData,error:refreshError}=await supabaseClient.auth.refreshSession();
+   if(refreshError)throw refreshError;
+   const refreshedSession=refreshData?.session;
+   if(!refreshedSession?.user?.id||refreshedSession.user.id!==expectedUserId){
+    throw new Error("نشست تازه‌شده با شناسه حساب اصلی یکسان نیست.");
+   }
+   const {data:verifiedData,error:verifyError}=await supabaseClient.auth.getUser();
+   if(verifyError)throw verifyError;
+   if(verifiedData?.user?.id!==expectedUserId){
+    throw new Error("تطبیق شناسه حساب پس از تازه‌سازی نشست ناموفق بود.");
+   }
+   rememberAthenaIdentity(verifiedData.user);
+   return refreshedSession;
+  }catch(error){
+   accountMessage("ایمیل تأیید شده، اما تازه‌سازی وضعیت حساب کامل نشد. نشست فعلی حفظ شده؛ دوباره خارج نشو. جزئیات: "+(error.message||"خطای نامشخص"));
+   return currentSession;
+  }
+ }
+ rememberAthenaIdentity(user);
+ return currentSession;
+}
+
 async function initializeAthena(){
  sendButton.disabled=true;
  sendButton.textContent="در حال آماده‌سازی...";
  try{
   session=await getValidSession();
+  session=await refreshConfirmedEmailSession(session);
   renderAccountState(session.user);
   activeConversationId=localStorage.getItem(ATHENA_CONVERSATION_KEY);
   if(!activeConversationId){
