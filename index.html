@@ -39,6 +39,7 @@
         <h3>🔐 حفظ و بازیابی حساب آتنا</h3>
         <p>با پیوند ایمیل به همین حساب، شناسه و حافظه فعلی حفظ می‌شود. از این بخش ثبت‌نام تازه انجام نمی‌شود.</p>
         <div class="account-status" id="accountStatus">در حال بررسی وضعیت حساب...</div>
+        <div class="account-note" id="accountIdentity" dir="ltr">شناسه حساب در حال دریافت...</div>
         <div id="accountEmailStep"><div class="account-fields"><input id="accountEmail" type="email" inputmode="email" autocomplete="email" placeholder="نشانی ایمیل"></div><button id="linkEmailButton" class="account-action" type="button">پیوند ایمیل به همین حساب</button><p class="account-note">پس از دریافت پیام تأیید، پیوند را باز کن و دوباره همین صفحه را بیاور. تا آن زمان از خروج از حساب یا پاک‌کردن داده‌های مرورگر خودداری کن.</p></div>
         <div id="accountPasswordStep" class="account-hidden"><div class="account-fields"><input id="accountPassword" type="password" autocomplete="new-password" placeholder="رمز عبور جدید (حداقل ۱۰ نویسه)"><input id="accountPasswordConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور"></div><button id="setPasswordButton" class="account-action" type="button">ثبت رمز عبور برای حساب</button><p class="account-note">رمز عبور فقط به سوپابیس ارسال می‌شود و در حافظه گفتگو یا پایگاه داده آتنا ذخیره نخواهد شد.</p></div>
       </section>
@@ -243,6 +244,8 @@ function accountMessage(message){
  accountStatus.textContent=message;
 }
 function renderAccountState(user){
+ const identityLabel=document.getElementById("accountIdentity");
+ if(identityLabel)identityLabel.textContent=user?.id?"شناسه حساب فعلی: "+user.id:"شناسه حساب هنوز دریافت نشده است.";
  if(!user){
   accountMessage("وضعیت حساب هنوز تأیید نشده است.");
   return;
