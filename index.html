@@ -44,6 +44,26 @@
         <div id="accountPasswordStep" class="account-hidden"><div class="account-fields"><input id="accountPassword" type="password" autocomplete="new-password" placeholder="رمز عبور جدید (حداقل ۱۰ نویسه)"><input id="accountPasswordConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور"></div><button id="setPasswordButton" class="account-action" type="button">ثبت رمز عبور برای حساب</button><p class="account-note">رمز عبور فقط به سوپابیس ارسال می‌شود و در حافظه گفتگو یا پایگاه داده آتنا ذخیره نخواهد شد.</p></div>
       </section>
     </details>
+    <details class="side-drawer" id="athenaTasksPanel">
+      <summary>هسته خودمختار و وظایف آتنا <span>⌄</span></summary>
+      <section class="quality-card">
+        <h3>🧠 مدیریت مأموریت‌های آتنا</h3>
+        <p>مأموریت‌های تحقیق و پیگیری را ثبت کن. آتنا هر پنج دقیقه وظایف موعدرسیده را بررسی می‌کند؛ گزارش‌ها در همین بخش نمایش داده می‌شوند.</p>
+        <form id="athenaTaskForm" style="display:grid;gap:9px">
+          <input id="athenaTaskTitle" required minlength="3" maxlength="120" placeholder="عنوان مأموریت">
+          <textarea id="athenaTaskInstruction" required minlength="8" maxlength="4000" rows="3" placeholder="شرح دقیق کاری که آتنا باید بررسی کند"></textarea>
+          <label style="display:grid;gap:5px">زمان نخستین اجرا <input id="athenaTaskDue" type="datetime-local" required></label>
+          <label style="display:grid;gap:5px">تکرار <select id="athenaTaskCadence"><option value="once">فقط یک‌بار</option><option value="hourly">هر یک ساعت</option></select></label>
+          <button type="submit" class="account-action">ثبت مأموریت</button>
+        </form>
+        <p id="athenaTaskStatus" class="account-note" aria-live="polite">در حال آماده‌سازی مدیریت وظایف...</p>
+        <h3>وظایف ثبت‌شده</h3>
+        <div id="athenaTaskList"></div>
+        <h3>گزارش‌های اجرا</h3>
+        <div id="athenaTaskRuns"></div>
+        <button id="athenaTaskRefresh" type="button" class="account-action">تازه‌سازی گزارش‌ها</button>
+      </section>
+    </details>
     <details class="side-drawer privacy-drawer">
       <summary>حریم خصوصی و کنترل کیفیت <span>⌄</span></summary>
       <section class="quality-card" id="qualityConsentCard" aria-live="polite">
@@ -714,5 +734,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
  });
 })();
 </script>
+<script src="./athena-tasks.js?v=1"></script>
 </body>
 </html>
