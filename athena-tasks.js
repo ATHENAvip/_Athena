@@ -34,7 +34,7 @@ form.addEventListener("submit",async e=>{
  try{
   const u=await user();
   const repeat=cadence.value==="hourly";
-  const {error}=await client.from("athena_agent_tasks").insert({owner_id:u.id,title:title.value.trim(),instruction:instruction.value.trim(),task_type:"project_followup",schedule_type:repeat?"interval":"one_time",schedule_spec:repeat?{interval_minutes:60}:{},timezone:"Asia/Tehran",next_run_at:when.toISOString(),status:"active",autonomy_level:"suggest_only",allowed_actions:[],approval_required:true});
+  const {error}=await client.from("athena_agent_tasks").insert({owner_id:u.id,title:title.value.trim(),instruction:instruction.value.trim(),task_type:"project_followup",schedule_type:repeat?"interval":"one_time",schedule_spec:repeat?{interval_minutes:60}:{},timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Tehran"),next_run_at:when.toISOString(),status:"active",autonomy_level:"suggest_only",allowed_actions:[],approval_required:true});
   if(error)throw error;
   say("وظیفه ثبت شد. زمان‌بند آتنا حداکثر طی پنج دقیقه آن را بررسی می‌کند.");
   title.value="";instruction.value="";await load();
