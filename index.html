@@ -407,6 +407,16 @@ function addMessage(text,kind,webData=null){
  const node=document.createElement("div");
  node.className="message "+kind;
  node.textContent=text;
+ if(typeof webData?.imageBase64==="string"&&webData.imageBase64.length>100){
+  const image=document.createElement("img");
+  image.alt="تصویر تولیدشده توسط آتنا";
+  image.loading="lazy";
+  image.decoding="async";
+  image.src="data:"+(webData.imageMimeType||"image/png")+";base64,"+webData.imageBase64;
+  image.style.cssText="display:block;width:100%;max-width:720px;height:auto;margin-top:12px;border-radius:14px;object-fit:contain;";
+  image.addEventListener("error",()=>{image.replaceWith(document.createTextNode("تصویر دریافت شد اما نمایش آن ناموفق بود."));});
+  node.appendChild(image);
+ }
  if(webData?.sources?.length){
   const sourceBox=document.createElement("div");
   sourceBox.style.cssText="margin-top:12px;padding-top:9px;border-top:1px solid rgba(120,180,145,.22);display:flex;flex-wrap:wrap;gap:8px;";
